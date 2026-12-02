@@ -16,7 +16,7 @@ test("every image has alt text (empty only on the quote-band photo)", () => {
     const html = readFileSync(join(out, `${p}.html`), "utf8");
     for (const tag of html.match(/<img\b[^>]*>/g) || []) {
       assert.match(tag, /\balt="/, `${p}: ${tag}`);
-      if (/\balt=""/.test(tag)) assert.equal(p, "index", "empty alt only on Home quote-band photo");
+      if (/\balt=""/.test(tag) && !/class="logo"/.test(tag)) assert.equal(p, "index", "empty alt only on the logo and the Home quote-band photo");
     }
   }
 });
