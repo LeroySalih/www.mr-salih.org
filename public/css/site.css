@@ -19,3 +19,16 @@ html { scroll-behavior: smooth; }
 .pill[aria-pressed="true"] { background: var(--primary); color: var(--white); border-color: var(--primary); }
 [data-category][hidden] { display: none !important; }
 a[aria-disabled="true"] { cursor: default; }
+
+/* Phone widths (390px): the reference's roomy card padding and large numbers overflow, so tighten them. */
+@media (max-width: 480px) {
+  section > div[style*="padding: 48px"], section > div[style*="padding: 40px"] { padding: 20px !important; }
+  div[style*="repeat(2, minmax(0, 1fr))"] > div { padding: 14px !important; }
+  div[style*="repeat(2, minmax(0, 1fr))"] > div > p:first-child { font-size: 26px !important; overflow-wrap: anywhere; }
+  div[style*="repeat(2, minmax(0, 1fr))"] { gap: 10px !important; }
+  div[style*="repeat(3, minmax(0, 1fr))"][style*="text-align: center"] p[style*="font-size: 30px"] { font-size: 20px !important; }
+  div[style*="repeat(3, minmax(0, 1fr))"][style*="text-align: center"] p[style*="font-size: 14px"] { font-size: 12px !important; }
+  div[style*="repeat(2, minmax(0, 1fr))"] p { overflow-wrap: anywhere; hyphens: auto; }
+  h1[style*="font-size: 68px"] { font-size: 46px !important; }
+  div[style*="repeat(2, minmax(0, 1fr))"] h3 { font-size: 15px !important; overflow-wrap: anywhere; hyphens: auto; }
+}

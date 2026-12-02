@@ -8,6 +8,7 @@ services:
       - ./site:/usr/share/nginx/html:ro
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
       - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/security-headers.conf:/etc/nginx/security-headers.conf:ro
     ports:
       - "127.0.0.1:8080:80"   # local testing only; remove once the Cloudflare tunnel is in place
     networks: [web]

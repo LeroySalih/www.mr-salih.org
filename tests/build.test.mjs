@@ -88,3 +88,18 @@ test("hidden filter cards beat inline display styles", () => {
   const css = readFileSync(join(out, "css/site.css"), "utf8");
   assert.match(css, /\[data-category\]\[hidden\]\s*\{\s*display:\s*none\s*!important/);
 });
+
+test("nginx: home is served by an exact-match location, not by the index directive", () => {
+  const conf = readFileSync(join(root, "nginx/conf.d/site.conf"), "utf8");
+  assert.match(conf, /location = \/ \{\s*try_files \/index\.html/);
+  assert.doesNotMatch(conf, /^\s*index\s/m);
+});
+
+test("css and js links carry a content hash", () => {
+  for (const p of pages) {
+    const html = page(`${p}.html`);
+    assert.match(html, /href="\/css\/tokens\.css\?v=[0-9a-f]{8}"/, p);
+    assert.match(html, /href="\/css\/site\.css\?v=[0-9a-f]{8}"/, p);
+    assert.match(html, /src="\/js\/site\.js\?v=[0-9a-f]{8}"/, p);
+  }
+});
