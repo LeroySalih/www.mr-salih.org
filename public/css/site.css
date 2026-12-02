@@ -17,5 +17,5 @@ html { scroll-behavior: smooth; }
 /* Project filter pills */
 .pill { min-height: 44px; padding: 0 20px; border-radius: 999px; font-family: var(--font-body); font-size: 14px; font-weight: 500; cursor: pointer; background: var(--white); color: var(--text); border: 1.5px solid var(--field-border); }
 .pill[aria-pressed="true"] { background: var(--primary); color: var(--white); border-color: var(--primary); }
-[data-category][hidden] { display: none; }
+[data-category][hidden] { display: none !important; }
 a[aria-disabled="true"] { cursor: default; }

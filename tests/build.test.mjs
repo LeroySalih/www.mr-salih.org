@@ -83,3 +83,8 @@ test("contact has no form and keeps the location placeholder", () => {
   assert.match(h, /\[YOUR LOCATION\]/);
   assert.match(h, /I can help with/);
 });
+
+test("hidden filter cards beat inline display styles", () => {
+  const css = readFileSync(join(out, "css/site.css"), "utf8");
+  assert.match(css, /\[data-category\]\[hidden\]\s*\{\s*display:\s*none\s*!important/);
+});

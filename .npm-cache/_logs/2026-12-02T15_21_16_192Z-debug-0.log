@@ -1,0 +1,17 @@
+0 verbose cli /usr/local/bin/node /usr/local/bin/npm
+1 info using npm@10.9.2
+2 info using node@v23.11.0
+3 silly config load:file:/usr/local/lib/node_modules/npm/npmrc
+4 silly config load:file:/Users/leroysalih/.npmrc
+5 silly config load:file:/usr/local/etc/npmrc
+6 verbose title npm bin
+7 verbose argv "bin" "--global"
+8 verbose logfile logs-max:10 dir:/Users/leroysalih/nodejs/web-site/.npm-cache/_logs/2026-12-02T15_21_16_192Z-
+9 verbose logfile /Users/leroysalih/nodejs/web-site/.npm-cache/_logs/2026-12-02T15_21_16_192Z-debug-0.log
+10 silly logfile done cleaning log files
+11 verbose cwd /Users/leroysalih/nodejs/web-site
+12 verbose os Darwin 24.5.0
+13 verbose node v23.11.0
+14 verbose npm  v10.9.2
+15 verbose exit 1
+16 verbose code 1
