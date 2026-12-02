@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mr. Salih — Teacher of Technology</title>
+<meta name="description" content="Mr. Salih teaches Design &amp; Technology, Computer Science and ICT, and builds software tools for schools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+<script type="module" src="/js/site.js"></script>
+</head>
+<body data-page="home">
+<div style="font-family: Inter, system-ui, sans-serif; color: var(--text); background: var(--bg); overflow: hidden">
+
+<!-- Header -->
+<!--@header-->
+
+<!-- Hero -->
+<section id="home" style="max-width: 1200px; margin: 0 auto; padding: 24px 32px 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
+  <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+    <p style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 32px; color: var(--primary)">Hello, I’m</p>
+    <h1 style="margin: -10px 0 0; font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 84px; line-height: 1; letter-spacing: -1.5px">Mr. <span style="color: var(--primary)">Salih</span></h1>
+    <p style="margin: 0; font-size: 26px; font-weight: 500">Teacher of Technology</p>
+    <div style="width: 56px; height: 3px; background: var(--deep); border-radius: 2px"></div>
+    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: var(--body); max-width: 500px">I teach Design &amp; Technology, Computer Science and ICT. I help pupils turn ideas into real products — on paper, on screen and in the workshop.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 6px">
+      <a href="/projects" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 999px; background: var(--indigo); color: var(--white); text-decoration: none; font-weight: 600; font-size: 16px">View My Projects <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+      <a href="/about" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 999px; border: 2px solid var(--deep); color: var(--deep); text-decoration: none; font-weight: 600; font-size: 16px">About Me <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+    </div>
+    <div style="display: flex; gap: 14px; margin-top: 4px">
+      <a href="mailto:{{email}}" aria-label="Email" style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--deep); color: var(--deep); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></a>
+      <a href="https://mr-salih.org" aria-label="Website" style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--deep); color: var(--deep); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"></path></svg></a>
+      <a href="#" aria-disabled="true" aria-label="LinkedIn" style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--deep); color: var(--deep); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; text-decoration: none">in</a>
+    </div>
+  </div>
+
+  <div style="flex: 1 1 480px; min-width: 0; position: relative; display: flex; justify-content: center">
+    <img class="av" src="/images/avatar-tablet-drill.webp" alt="Illustrated avatar of Mr. Salih holding a tablet with a technical drawing and a cordless drill" style="width: 100%; max-width: 560px; height: auto; display: block">
+    <p style="position: absolute; left: 0; top: 12%; margin: 0; font-family: Caveat, cursive; font-size: 30px; line-height: 1.05; color: var(--deep); transform: rotate(-8deg)">Turning ideas<br>into real things</p>
+    <svg class="spin" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Design, Code, Make" style="position: absolute; right: 0; top: 2%; background: var(--white); border-radius: 50%; box-shadow: 0 10px 30px rgba(60,40,140,0.12)">
+      <defs><path id="ring" d="M64,64 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"></path></defs>
+      <text font-family="Inter, sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="var(--text)"><textPath href="#ring">DESIGN • CODE • MAKE • DESIGN • CODE • MAKE •</textPath></text>
+      <circle cx="64" cy="64" r="10" fill="#22A55A"></circle><circle cx="64" cy="64" r="4" fill="var(--white)"></circle>
+    </svg>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 72px">
+  <div style="background: var(--white); border: 1px solid var(--border); border-radius: 28px; padding: 48px; display: flex; flex-wrap: wrap; gap: 40px">
+    <div style="flex: 1 1 360px; min-width: 0">
+      <h2 style="margin: 0 0 16px; font-family: Fraunces, Georgia, serif; font-size: 40px; font-weight: 700">About Me</h2>
+      <p style="margin: 0 0 14px; font-size: 17px; line-height: 1.7; color: var(--body)">I am a Head of Technology. I teach pupils from Key Stage 3 to Key Stage 5, and I have taught in schools in the UK and in Saudi Arabia.</p>
+      <p style="margin: 0; font-size: 17px; line-height: 1.7; color: var(--body)">Before teaching, I worked for 15 years in web development and project management. I bring that experience into my lessons and into the tools that I build for schools.</p>
+    </div>
+    <div style="flex: 1 1 360px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+      <div style="background: var(--tile); border-radius: 18px; padding: 22px"><p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 34px; font-weight: 700; color: var(--deep)">15+</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--body)">Years in web development</p></div>
+      <div style="background: var(--tile); border-radius: 18px; padding: 22px"><p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 34px; font-weight: 700; color: var(--deep)">3</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--body)">GCSE subjects taught</p></div>
+      <div style="background: var(--tile); border-radius: 18px; padding: 22px"><p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 34px; font-weight: 700; color: var(--deep)">KS3–5</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--body)">Age range taught</p></div>
+      <div style="background: var(--tile); border-radius: 18px; padding: 22px"><p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 34px; font-weight: 700; color: var(--deep)">UK + KSA</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--body)">Schools taught in</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 72px">
+  <div style="background: var(--card-alt); border: 1px solid var(--border); border-radius: 28px; padding: 40px">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 32px">
+      <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 40px; font-weight: 700">Selected Projects</h2>
+      <div role="group" aria-label="Filter projects" data-filter-group style="display: flex; flex-wrap: wrap; gap: 10px">
+        <button type="button" class="pill" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="pill" data-filter="dt" aria-pressed="false">Design &amp; Technology</button>
+        <button type="button" class="pill" data-filter="web" aria-pressed="false">Web Apps</button>
+        <button type="button" class="pill" data-filter="ai" aria-pressed="false">AI Tools</button>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+
+      <article data-category="dt" style="background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: 0 8px 28px rgba(40,30,110,0.08)">
+        <div style="height: 190px; background: #17153A; display: flex; align-items: center; justify-content: center">
+          <svg width="220" height="140" viewBox="0 0 220 140" fill="none" aria-hidden="true"><rect x="10" y="10" width="200" height="120" rx="6" stroke="#3B3870" stroke-width="1.5"></rect><path d="M40 100 L40 40 L90 40 L90 60 L130 60 L130 40 L180 40 L180 100 Z" stroke="#FF5C39" stroke-width="2" stroke-dasharray="5 4"></path><circle cx="65" cy="70" r="10" stroke="#FF5C39" stroke-width="2"></circle><circle cx="155" cy="70" r="10" stroke="#FF5C39" stroke-width="2"></circle><circle cx="180" cy="40" r="4" fill="#FFD166"></circle></svg>
+        </div>
+        <div style="padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+          <div><h3 style="margin: 0; font-size: 20px; font-weight: 700">Kerf</h3><p style="margin: 4px 0 0; font-size: 14px; color: var(--muted)">Laser design and cutting software for schools</p></div>
+          <a href="#" aria-disabled="true" aria-label="Open Kerf" style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #EEE8FE; color: var(--deep); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+        </div>
+      </article>
+
+      <article data-category="web" style="background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: 0 8px 28px rgba(40,30,110,0.08)">
+        <div style="height: 190px; background: #EEEBFB; display: flex; align-items: center; justify-content: center">
+          <div style="width: 230px; background: var(--white); border-radius: 12px; padding: 14px; box-shadow: 0 6px 18px rgba(40,30,110,0.10); display: flex; flex-direction: column; gap: 8px" aria-hidden="true">
+            <div style="display: flex; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FF6B6B"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #FFD166"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #22A55A"></span></div>
+            <div style="height: 10px; width: 60%; background: var(--deep); border-radius: 4px"></div>
+            <div style="height: 8px; width: 90%; background: var(--border); border-radius: 4px"></div>
+            <div style="height: 8px; width: 75%; background: var(--border); border-radius: 4px"></div>
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 4px"><div style="height: 34px; background: var(--tile); border-radius: 6px"></div><div style="height: 34px; background: #E0F5EA; border-radius: 6px"></div><div style="height: 34px; background: #FFF3D6; border-radius: 6px"></div></div>
+          </div>
+        </div>
+        <div style="padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+          <div><h3 style="margin: 0; font-size: 20px; font-weight: 700">DINO</h3><p style="margin: 4px 0 0; font-size: 14px; color: var(--muted)">Lesson planning and assessment platform</p></div>
+          <a href="#" aria-disabled="true" aria-label="Open DINO" style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #EEE8FE; color: var(--deep); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+        </div>
+      </article>
+
+      <article data-category="ai" style="background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: 0 8px 28px rgba(40,30,110,0.08)">
+        <div style="height: 190px; background: #1E3A5F; display: flex; align-items: center; justify-content: center">
+          <svg width="220" height="140" viewBox="0 0 220 140" fill="none" aria-hidden="true"><rect x="30" y="14" width="96" height="112" rx="6" fill="var(--white)"></rect><path d="M44 38h68M44 54h56M44 70h64M44 86h44" stroke="#C9D3E6" stroke-width="5" stroke-linecap="round"></path><path d="M98 96l8 8 16-18" stroke="#22A55A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="160" cy="62" r="30" stroke="#8FB6FF" stroke-width="3"></circle><path d="M148 62h24M160 50v24" stroke="#8FB6FF" stroke-width="3" stroke-linecap="round"></path></svg>
+        </div>
+        <div style="padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+          <div><h3 style="margin: 0; font-size: 20px; font-weight: 700">AI Marking</h3><p style="margin: 4px 0 0; font-size: 14px; color: var(--muted)">Automated feedback on pupil worksheets</p></div>
+          <a href="#" aria-disabled="true" aria-label="Open AI Marking" style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #EEE8FE; color: var(--deep); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- What I Teach -->
+<section id="teach" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+  <div style="flex: 1 1 340px; min-width: 0; position: relative; display: flex; justify-content: center">
+    <div style="width: 100%; max-width: 400px; aspect-ratio: 1 / 1; border-radius: 46% 54% 48% 52% / 52% 44% 56% 48%; background: #E6DEFC; overflow: hidden">
+      <img src="/images/avatar-3d-printer.webp" alt="Illustrated avatar of Mr. Salih using a 3D printer at a workbench" style="width: 100%; height: 100%; object-fit: cover; display: block">
+    </div>
+    <p style="position: absolute; right: 0; top: 6%; margin: 0; font-family: Caveat, cursive; font-size: 30px; line-height: 1.05; color: var(--text); transform: rotate(-6deg)">Design<br>Code<br>Make</p>
+  </div>
+  <div style="flex: 1.4 1 520px; min-width: 0">
+    <h2 style="margin: 0 0 32px; font-family: Fraunces, Georgia, serif; font-size: 44px; font-weight: 700">What I Teach</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px 28px">
+      <div style="display: flex; gap: 18px">
+        <span style="flex: none; width: 60px; height: 60px; border-radius: 16px; background: var(--primary); color: var(--white); display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l3-1 11-11-2-2L4 18l-1 3zM14 6l2 2M15 3l6 6"></path></svg></span>
+        <div><h3 style="margin: 0 0 6px; font-size: 19px; font-weight: 700">Design &amp; Technology</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">Design, prototype and make real products. GCSE and A level.</p></div>
+      </div>
+      <div style="display: flex; gap: 18px">
+        <span style="flex: none; width: 60px; height: 60px; border-radius: 16px; background: var(--blue); color: var(--white); display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"></path></svg></span>
+        <div><h3 style="margin: 0 0 6px; font-size: 19px; font-weight: 700">Computer Science</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">Algorithms, programming and how computers work. GCSE.</p></div>
+      </div>
+      <div style="display: flex; gap: 18px">
+        <span style="flex: none; width: 60px; height: 60px; border-radius: 16px; background: var(--green); color: var(--white); display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg></span>
+        <div><h3 style="margin: 0 0 6px; font-size: 19px; font-weight: 700">ICT</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">Digital skills, data and systems for the real world. GCSE.</p></div>
+      </div>
+      <div style="display: flex; gap: 18px">
+        <span style="flex: none; width: 60px; height: 60px; border-radius: 16px; background: var(--violet); color: var(--white); display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6"></path></svg></span>
+        <div><h3 style="margin: 0 0 6px; font-size: 19px; font-weight: 700">Workshop &amp; Making</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">Laser cutting, 3D printing and safe use of tools.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quote band -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 32px 96px">
+  <div style="background: var(--band); border-radius: 32px; padding: 40px 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px">
+    <div style="flex: 1 1 380px; min-width: 0">
+      <p style="margin: 0 0 18px; font-family: Fraunces, Georgia, serif; font-size: 26px; line-height: 1.35; font-weight: 600">“Design it. Make it. Test it. Make it better.”</p>
+      <div style="display: flex; align-items: center; gap: 12px">
+        <img src="/images/avatar-tablet-drill.webp" alt="" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; background: var(--white)">
+        <div><p style="margin: 0; font-size: 15px; font-weight: 600">Mr. Salih</p><p style="margin: 0; font-size: 13px; color: var(--muted)">Teacher of Technology</p></div>
+      </div>
+    </div>
+    <div style="flex: 1 1 420px; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; text-align: center">
+      <div style="padding: 8px; border-left: 1px solid #C9BDF3"><p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 700; color: var(--dark)">Design</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--body)">Sketch &amp; CAD</p></div>
+      <div style="padding: 8px; border-left: 1px solid #C9BDF3"><p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 700; color: var(--dark)">Code</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--body)">Web &amp; apps</p></div>
+      <div style="padding: 8px; border-left: 1px solid #C9BDF3"><p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 700; color: var(--dark)">Make</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--body)">Laser &amp; 3D print</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<!--@footer-->
+
+</div>
+</body>
+</html>

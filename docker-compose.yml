@@ -1,0 +1,21 @@
+# Serves the committed ./site folder with nginx.
+# Deploy: git pull. Config change: docker compose restart web.
+services:
+  web:
+    image: nginx:alpine
+    restart: unless-stopped
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+    ports:
+      - "127.0.0.1:8080:80"   # local testing only; remove once the Cloudflare tunnel is in place
+    networks: [web]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+
+networks:
+  web:

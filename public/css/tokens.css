@@ -1,0 +1,26 @@
+/* Design tokens: the one place colours, fonts and sizes are defined. */
+:root {
+  --bg: #F7F6FD;        /* page background */
+  --text: #14123A;      /* headings and main text */
+  --body: #3D3B63;      /* paragraphs */
+  --muted: #55537A;     /* small labels and card text */
+  --primary: #6D3CE0;   /* accent words, active filter, icons */
+  --deep: #5B2FD1;      /* links, active nav, outline buttons */
+  --dark: #3F1FA3;      /* link hover, quote band numbers */
+  --indigo: #4F46E5;    /* main buttons */
+  --border: #E4E0F7;    /* white card border */
+  --tile: #F3EFFE;      /* tiles inside cards */
+  --band: #E9E2FD;      /* quote, skills and CTA bands */
+  --navy: #16143A;      /* footer and dark subject block */
+  --accent: #C9B8FF;    /* footer links, handwritten note */
+  --blue: #3B6FE0; --green: #1F9D57; --violet: #8B4FE8; --amber: #E8890C;
+  --white: #FFFFFF;
+  --field-border: #CFC9E8; /* filter pill and field borders */
+  --card-alt: #FBFAFF;     /* card on projects section */
+  --footer-logo: #7C5CF0;  /* footer logo square */
+  --footer-text: #C9C7E8;  /* footer paragraph text */
+  --font-heading: Fraunces, Georgia, serif;
+  --font-body: Inter, system-ui, sans-serif;
+  --font-hand: Caveat, cursive;
+  --max-width: 1200px;
+}
