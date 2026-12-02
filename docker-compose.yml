@@ -1,8 +1,12 @@
 # Serves the committed ./site folder with nginx.
 # Deploy: git pull. Config change: docker compose restart web.
+# The server already runs a Cloudflare tunnel (container "cloudflared") on the external
+# "dino-app" network, so this stack joins that network and the tunnel reaches it as
+# http://mr-salih-web:80. No second cloudflared is needed.
 services:
   web:
     image: nginx:alpine
+    container_name: mr-salih-web
     restart: unless-stopped
     volumes:
       - ./site:/usr/share/nginx/html:ro
@@ -10,8 +14,8 @@ services:
       - ./nginx/conf.d:/etc/nginx/conf.d:ro
       - ./nginx/security-headers.conf:/etc/nginx/security-headers.conf:ro
     ports:
-      - "127.0.0.1:8080:80"   # local testing only; remove once the Cloudflare tunnel is in place
-    networks: [web]
+      - "127.0.0.1:8080:80"   # for curl checks on the server only; safe to remove once the tunnel works
+    networks: [dino-app]
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
       interval: 30s
@@ -19,4 +23,6 @@ services:
       retries: 3
 
 networks:
-  web:
+  dino-app:
+    name: dino-app
+    external: true   # created by the planner compose project, which must be running

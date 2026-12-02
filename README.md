@@ -38,7 +38,12 @@ nginx serves the mounted `site/` folder, so new files are live at once. After an
 
 ## Cloudflare tunnel
 
-Add a `cloudflared` service to `docker-compose.yml` on the same `web` network and point its public hostname at `http://web:80`. Then remove the `ports:` entry from the `web` service so only the tunnel can reach nginx.
+The server already runs a `cloudflared` container on the external `dino-app` network (from the planner project). This stack joins that network as container `mr-salih-web`, so no second tunnel is needed:
+
+1. Start this stack: `docker compose up -d` (the planner stack must be running so `dino-app` exists).
+2. In Cloudflare Zero Trust, open the existing tunnel, then Public hostnames, add `mr-salih.org` (and `www.mr-salih.org` if wanted) with service `HTTP` and URL `mr-salih-web:80`.
+3. In the Cloudflare dashboard turn off Email Address Obfuscation and Rocket Loader (they inject scripts that the site's security policy blocks and would break the email link).
+4. Once it works, the `ports:` entry on `web` (127.0.0.1:8080) can be removed. It is only for `curl` checks on the server.
 
 ## Placeholders still to fill in
 
