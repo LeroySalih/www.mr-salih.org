@@ -47,4 +47,4 @@ The server already runs a `cloudflared` container on the external `dino-app` net
 
 ## Placeholders still to fill in
 
-`[YOUR LOCATION]`, `[YEARS]`, `[KEY STAGES]`, `[EXAM BOARD]`, and the URLs for Download CV, LinkedIn, GitHub and the project cards (shown as inert links until then).
+`[YOUR LOCATION]`, `[YEARS]`, `[KEY STAGES]`, `[EXAM BOARD]`, and the URLs for LinkedIn, GitHub and the project cards (shown as inert links until then).
