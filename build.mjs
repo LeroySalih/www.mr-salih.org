@@ -36,7 +36,10 @@ export function build(root, outDir = join(root, "site")) {
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
   if (existsSync(join(root, "public"))) cpSync(join(root, "public"), outDir, { recursive: true });
-  for (const file of readdirSync(join(root, "src")).filter((f) => f.endsWith(".html"))) {
+  const pages = readdirSync(join(root, "src"), { recursive: true })
+    .filter((f) => f.endsWith(".html") && !f.startsWith("partials"));
+  for (const file of pages) {
+    mkdirSync(dirname(join(outDir, file)), { recursive: true });
     writeFileSync(join(outDir, file), versionAssets(buildPage(read(`src/${file}`), parts), root));
   }
   return outDir;

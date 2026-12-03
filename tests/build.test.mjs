@@ -71,10 +71,10 @@ test("subjects has five ids and keeps placeholders", () => {
   assert.match(h, /\[EXAM BOARD\]/);
 });
 
-test("projects has 5 cards with the right categories", () => {
+test("projects has 6 cards with the right categories", () => {
   const h = page("projects.html");
   const cats = [...h.matchAll(/<article data-category="(\w+)"/g)].map((m) => m[1]);
-  assert.deepEqual(cats, ["dt", "web", "ai", "web", "web"]);
+  assert.deepEqual(cats, ["dt", "dt", "web", "ai", "web", "web"]);
 });
 
 test("contact has no form and keeps the location placeholder", () => {
@@ -102,4 +102,15 @@ test("css and js links carry a content hash", () => {
     assert.match(html, /href="\/css\/site\.css\?v=[0-9a-f]{8}"/, p);
     assert.match(html, /src="\/js\/site\.js\?v=[0-9a-f]{8}"/, p);
   }
+});
+
+test("materials wiki project page is built, linked from projects and marks Projects as current", () => {
+  const h = page("projects/materials-wiki.html");
+  assert.match(h, /<h1[^>]*>Materials <span[^>]*>Wiki<\/span><\/h1>/);
+  assert.match(h, /href="https:\/\/materials-wiki\.mr-salih\.org\/"/);
+  const marked = [...h.matchAll(/<a href="([^"]+)"[^>]*aria-current="page"/g)].map((m) => m[1]);
+  assert.deepEqual(marked, ["/projects"]);
+  for (const img of h.matchAll(/src="\/images\/([^"]+)"/g)) assert.ok(existsSync(join(out, "images", img[1])), img[1]);
+  assert.match(page("projects.html"), /href="\/projects\/materials-wiki"/);
+  assert.ok(existsSync(join(out, "images/materials-wiki-thumb.webp")));
 });
