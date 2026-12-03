@@ -114,3 +114,10 @@ test("materials wiki project page is built, linked from projects and marks Proje
   assert.match(page("projects.html"), /href="\/projects\/materials-wiki"/);
   assert.ok(existsSync(join(out, "images/materials-wiki-thumb.webp")));
 });
+
+test("materials wiki page and card do not mention past papers", () => {
+  const card = /<article[^>]*>(?:(?!<\/article>)[\s\S])*Materials Wiki[\s\S]*?<\/article>/.exec(page("projects.html"))[0];
+  for (const h of [page("projects/materials-wiki.html"), card]) {
+    assert.doesNotMatch(h, /past paper|exam question|mark scheme|materials-papers/i);
+  }
+});
