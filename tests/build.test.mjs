@@ -71,10 +71,10 @@ test("subjects has five ids and keeps placeholders", () => {
   assert.match(h, /\[EXAM BOARD\]/);
 });
 
-test("projects has 6 cards with the right categories", () => {
+test("projects has 4 cards with the right categories", () => {
   const h = page("projects.html");
   const cats = [...h.matchAll(/<article data-category="(\w+)"/g)].map((m) => m[1]);
-  assert.deepEqual(cats, ["dt", "dt", "web", "ai", "web", "web"]);
+  assert.deepEqual(cats, ["dt", "dt", "web", "web"]);
 });
 
 test("contact has no form and keeps the location placeholder", () => {
