@@ -57,9 +57,11 @@ test("home has the five sections and the avatar alt text", () => {
   assert.match(h, /alt="Illustrated avatar of Mr\. Salih holding a tablet with a technical drawing and a cordless drill"/);
 });
 
-test("about has 4 journey steps, 2 [YEARS], coding avatar", () => {
+test("about has 4 journey steps, 1 [YEARS], teaching since 2017, coding avatar", () => {
   const h = page("about.html");
-  assert.equal((h.match(/\[YEARS\]/g) || []).length, 2);
+  assert.equal((h.match(/\[YEARS\]/g) || []).length, 1);
+  assert.match(h, /SINCE 2017/);
+  assert.match(h, /Teaching in Saudi Arabia/);
   assert.equal((h.match(/<li /g) || []).length >= 4, true);
   assert.match(h, /writing Python code at his desk/);
 });
