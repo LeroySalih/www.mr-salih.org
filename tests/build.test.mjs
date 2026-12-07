@@ -77,16 +77,31 @@ test("projects has 4 cards with the right categories", () => {
   assert.deepEqual(cats, ["dt", "dt", "web", "web"]);
 });
 
-test("contact has no form and keeps the location placeholder", () => {
+test("contact has no form and shows the location", () => {
   const h = page("contact.html");
   assert.doesNotMatch(h, /<form|<input|<select|<textarea/);
-  assert.match(h, /\[YOUR LOCATION\]/);
+  assert.doesNotMatch(h, /\[YOUR LOCATION\]/);
+  assert.match(h, /Saudi Arabia/);
   assert.match(h, /I can help with/);
 });
 
 test("hidden filter cards beat inline display styles", () => {
   const css = readFileSync(join(out, "css/site.css"), "utf8");
   assert.match(css, /\[data-category\]\[hidden\]\s*\{\s*display:\s*none\s*!important/);
+});
+
+test("footer shows the location on every page", () => {
+  for (const f of ["index.html", "about.html", "subjects.html", "projects.html", "contact.html", "404.html", "projects/materials-wiki.html"]) {
+    const h = page(f);
+    assert.doesNotMatch(h, /\[YOUR LOCATION\]/, f);
+    assert.match(h, /<footer[\s\S]*Saudi Arabia[\s\S]*<\/footer>/, f);
+  }
+});
+
+test("home badge shows the design cycle once round the ring", () => {
+  const h = page("index.html");
+  assert.match(h, /<textPath href="#ring">INV\. • DESIGN • MAKE • EVAL • <\/textPath>/);
+  assert.doesNotMatch(h, /CODE • MAKE/);
 });
 
 test("nginx: home is served by an exact-match location, not by the index directive", () => {
