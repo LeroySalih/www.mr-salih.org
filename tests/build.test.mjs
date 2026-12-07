@@ -70,7 +70,7 @@ test("subjects has five ids and keeps placeholders", () => {
   const h = page("subjects.html");
   for (const id of ["maths", "dt", "cs", "ict", "workshop"]) assert.match(h, new RegExp(`id="${id}"`));
   assert.match(h, /KS3, KS4 &amp; KS5 · \[EXAM BOARD\]/);
-  assert.match(h, /\[EXAM BOARD\]/);
+  assert.match(h, /KS3 · GCSE \(AQA &amp; EDEXCEL\)/);
 });
 
 test("projects has 4 cards with the right categories", () => {
