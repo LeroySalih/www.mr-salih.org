@@ -66,9 +66,9 @@ test("about has 4 journey steps, 1 [YEARS], teaching since 2017, coding avatar",
   assert.match(h, /writing Python code at his desk/);
 });
 
-test("subjects has five ids and keeps placeholders", () => {
+test("subjects has six ids and keeps placeholders", () => {
   const h = page("subjects.html");
-  for (const id of ["maths", "dt", "cs", "ict", "workshop"]) assert.match(h, new RegExp(`id="${id}"`));
+  for (const id of ["maths", "dt", "cs", "ict", "business", "workshop"]) assert.match(h, new RegExp(`id="${id}"`));
   assert.match(h, /KS3, KS4 &amp; KS5 · \[EXAM BOARD\]/);
   assert.match(h, /KS3 · GCSE \(AQA &amp; EDEXCEL\)/);
 });
