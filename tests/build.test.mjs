@@ -69,7 +69,7 @@ test("about has 4 journey steps, 1 [YEARS], teaching since 2017, coding avatar",
 test("subjects has five ids and keeps placeholders", () => {
   const h = page("subjects.html");
   for (const id of ["maths", "dt", "cs", "ict", "workshop"]) assert.match(h, new RegExp(`id="${id}"`));
-  assert.match(h, /\[KEY STAGES\]/);
+  assert.match(h, /KS3, KS4 &amp; KS5 · \[EXAM BOARD\]/);
   assert.match(h, /\[EXAM BOARD\]/);
 });
 
