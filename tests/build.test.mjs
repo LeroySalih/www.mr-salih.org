@@ -98,6 +98,12 @@ test("footer shows the location on every page", () => {
   }
 });
 
+test("home badge shows the design cycle once round the ring", () => {
+  const h = page("index.html");
+  assert.match(h, /<textPath href="#ring">INV\. • DESIGN • MAKE • EVAL • <\/textPath>/);
+  assert.doesNotMatch(h, /CODE • MAKE/);
+});
+
 test("nginx: home is served by an exact-match location, not by the index directive", () => {
   const conf = readFileSync(join(root, "nginx/conf.d/site.conf"), "utf8");
   assert.match(conf, /location = \/ \{\s*try_files \/index\.html/);
