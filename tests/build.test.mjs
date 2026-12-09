@@ -164,3 +164,14 @@ test("Docs is in the menu, lists Study Guides, and every study plan PDF download
     assert.deepEqual(marked, ["/docs"]);
   }
 });
+
+test("no page mentions specification points", () => {
+  const files = readdirSync(out, { recursive: true }).filter((f) => f.endsWith(".html"));
+  for (const f of files) {
+    const text = page(f).replace(/<[^>]+>/g, " ");
+    assert.doesNotMatch(text, /\bspec(ification)?\b\s*(point)?s?\s*\d/i, f);
+    assert.doesNotMatch(text, /\b\d+\.\d+\.\d+[a-z]?\b/, f);
+  }
+  const downloads = readdirSync(join(out, "downloads"), { recursive: true });
+  for (const f of downloads) assert.doesNotMatch(f, /\d-\d/, f);
+});

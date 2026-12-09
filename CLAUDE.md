@@ -11,4 +11,5 @@ Static site: edit `src/` and `public/`, then `npm run build` and commit the rebu
 - Work is not finished until it is committed and pushed. Never end a turn with uncommitted changes; if you can't finish, push what you have and say so.
 - If your branch falls behind main, merge `origin/main` into it (no rebase) and push, so the preview and the release test what will really ship.
 - Keep `.github/release-test.sh` passing: run it (or at least `npm test`) before you tell Leroy something is ready.
+- **No spec points on the site.** Don't put exam specification point references (such as "Spec 1.8" or "5.6.2a") in page text, link labels, titles or file names. Naming the qualification (e.g. Edexcel 1DT0) is fine. `npm test` checks the built pages for this.
 - Never commit secrets: `.env` files, keys, tokens, passwords.
