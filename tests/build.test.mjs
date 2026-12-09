@@ -93,7 +93,7 @@ test("hidden filter cards beat inline display styles", () => {
 });
 
 test("footer shows the location on every page", () => {
-  for (const f of ["index.html", "about.html", "subjects.html", "projects.html", "contact.html", "404.html", "projects/materials-wiki.html", "projects/db-sim.html"]) {
+  for (const f of ["index.html", "about.html", "subjects.html", "projects.html", "contact.html", "404.html", "projects/materials-wiki.html", "projects/db-sim.html", "docs.html", "docs/study-guides.html"]) {
     const h = page(f);
     assert.doesNotMatch(h, /\[YOUR LOCATION\]/, f);
     assert.match(h, /<footer[\s\S]*Saudi Arabia[\s\S]*<\/footer>/, f);
@@ -148,4 +148,19 @@ test("database practice project page is built, linked from projects and marks Pr
   for (const img of h.matchAll(/src="\/images\/([^"]+)"/g)) assert.ok(existsSync(join(out, "images", img[1])), img[1]);
   assert.match(page("projects.html"), /href="\/projects\/db-sim"/);
   assert.ok(existsSync(join(out, "images/db-sim-thumb.webp")));
+});
+
+test("Docs is in the menu, lists Study Guides, and every study plan PDF downloads", () => {
+  const d = page("docs.html");
+  assert.match(page("index.html"), /<a href="\/docs" data-page="docs">Docs<\/a>/);
+  assert.match(d, /href="\/docs\/study-guides"/);
+  const h = page("docs/study-guides.html");
+  assert.match(h, /<h1[^>]*>Study <span[^>]*>Guides<\/span><\/h1>/);
+  const links = [...h.matchAll(/href="\/downloads\/study-guides\/([^"]+\.pdf)"/g)].map((m) => m[1]);
+  assert.equal(links.length, 14);
+  for (const f of links) assert.ok(existsSync(join(out, "downloads/study-guides", f)), f);
+  for (const f of [d, h]) {
+    const marked = [...f.matchAll(/<a href="([^"]+)"[^>]*aria-current="page"/g)].map((m) => m[1]);
+    assert.deepEqual(marked, ["/docs"]);
+  }
 });
