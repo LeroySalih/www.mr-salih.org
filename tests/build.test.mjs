@@ -73,10 +73,10 @@ test("subjects has six ids and keeps placeholders", () => {
   assert.match(h, /KS3 · GCSE \(AQA &amp; EDEXCEL\)/);
 });
 
-test("projects has 4 cards with the right categories", () => {
+test("projects has 5 cards with the right categories", () => {
   const h = page("projects.html");
   const cats = [...h.matchAll(/<article data-category="(\w+)"/g)].map((m) => m[1]);
-  assert.deepEqual(cats, ["dt", "dt", "web", "web"]);
+  assert.deepEqual(cats, ["dt", "dt", "web", "web", "web"]);
 });
 
 test("contact has no form and shows the location", () => {
@@ -93,7 +93,7 @@ test("hidden filter cards beat inline display styles", () => {
 });
 
 test("footer shows the location on every page", () => {
-  for (const f of ["index.html", "about.html", "subjects.html", "projects.html", "contact.html", "404.html", "projects/materials-wiki.html"]) {
+  for (const f of ["index.html", "about.html", "subjects.html", "projects.html", "contact.html", "404.html", "projects/materials-wiki.html", "projects/db-sim.html"]) {
     const h = page(f);
     assert.doesNotMatch(h, /\[YOUR LOCATION\]/, f);
     assert.match(h, /<footer[\s\S]*Saudi Arabia[\s\S]*<\/footer>/, f);
@@ -137,4 +137,15 @@ test("materials wiki page and card do not mention past papers", () => {
   for (const h of [page("projects/materials-wiki.html"), card]) {
     assert.doesNotMatch(h, /past paper|exam question|mark scheme|materials-papers/i);
   }
+});
+
+test("database practice project page is built, linked from projects and marks Projects as current", () => {
+  const h = page("projects/db-sim.html");
+  assert.match(h, /<h1[^>]*>Database <span[^>]*>Practice<\/span><\/h1>/);
+  assert.match(h, /href="https:\/\/db-sim\.mr-salih\.org\/"/);
+  const marked = [...h.matchAll(/<a href="([^"]+)"[^>]*aria-current="page"/g)].map((m) => m[1]);
+  assert.deepEqual(marked, ["/projects"]);
+  for (const img of h.matchAll(/src="\/images\/([^"]+)"/g)) assert.ok(existsSync(join(out, "images", img[1])), img[1]);
+  assert.match(page("projects.html"), /href="\/projects\/db-sim"/);
+  assert.ok(existsSync(join(out, "images/db-sim-thumb.webp")));
 });
