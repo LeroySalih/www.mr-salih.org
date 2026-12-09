@@ -9,7 +9,7 @@ import { build } from "../build.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = mkdtempSync(join(tmpdir(), "site-a11y-"));
 build(root, out);
-const pages = ["index", "about", "subjects", "projects", "contact", "projects/materials-wiki"];
+const pages = ["index", "about", "subjects", "projects", "contact", "projects/materials-wiki", "projects/db-sim", "docs", "docs/study-guides"];
 
 test("every image has alt text (empty only on the quote-band photo)", () => {
   for (const p of pages) {
