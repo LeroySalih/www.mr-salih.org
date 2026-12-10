@@ -7,7 +7,7 @@ set -euo pipefail
 npm test
 npm run build
 if [ -n "$(git status --porcelain -- site)" ]; then
-  git status --short -- site | head -n 20
+  git status --short -- site | sed -n 1,20p   # sed reads all input: no SIGPIPE under pipefail
   echo "::error::site/ does not match the sources: run npm run build and commit site/"
   exit 1
 fi
