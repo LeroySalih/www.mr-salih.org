@@ -28,7 +28,7 @@ git clone <repo-url> web-site && cd web-site
 docker compose up -d
 ```
 
-Every later deploy:
+Every later deploy is `scripts/deploy.sh`, run by the dashboard agent once Leroy approves it (live follows `main`). By hand:
 
 ```bash
 git pull

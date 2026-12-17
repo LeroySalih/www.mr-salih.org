@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# The tests a release must pass before it goes live (run by .github/workflows/release.yml
-# on the merged main). This one is for www.mr-salih.org: unit tests, site/ matches
-# the sources, every internal link resolves, every image has alt text, and the
-# real nginx container serves it.
+# Everything a change must pass (the "Tests" check, .github/workflows/tests.yml, runs it on every
+# pull request into main and on every push to main). For www.mr-salih.org: unit tests, site/
+# matches the sources, every internal link resolves, every image has alt text, and the real
+# nginx container serves it.
 set -euo pipefail
 npm test
 npm run build
 if [ -n "$(git status --porcelain -- site)" ]; then
-  git status --short -- site | head -n 20
+  git status --short -- site | sed -n 1,20p   # sed reads all input: no SIGPIPE under pipefail
   echo "::error::site/ does not match the sources: run npm run build and commit site/"
   exit 1
 fi
