@@ -175,3 +175,18 @@ test("no page mentions specification points", () => {
   const downloads = readdirSync(join(out, "downloads"), { recursive: true });
   for (const f of downloads) assert.doesNotMatch(f, /\d-\d/, f);
 });
+
+test("fonts are served from this site, never from Google", () => {
+  const css = readFileSync(join(out, "css/fonts.css"), "utf8");
+  const files = [...css.matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
+  assert.ok(files.length > 0);
+  for (const f of files) assert.ok(f.startsWith("/fonts/") && existsSync(join(out, f)), f);
+  for (const family of ["Inter", "Fraunces", "Caveat"]) assert.ok(css.includes(`font-family: ${family};`), family);
+  for (const f of readdirSync(out, { recursive: true }).filter((f) => /\.(html|css|js)$/.test(f))) {
+    assert.doesNotMatch(page(f), /fonts\.(googleapis|gstatic)\.com/, f);
+    if (f.endsWith(".html")) assert.match(page(f), /href="\/css\/fonts\.css\?v=[0-9a-f]{8}"/, f);
+  }
+  const csp = readFileSync(join(root, "nginx/security-headers.conf"), "utf8");
+  assert.match(csp, /font-src 'self'/);
+  assert.doesNotMatch(csp, /googleapis|gstatic/);
+});
