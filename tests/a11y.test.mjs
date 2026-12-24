@@ -9,14 +9,14 @@ import { build } from "../build.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = mkdtempSync(join(tmpdir(), "site-a11y-"));
 build(root, out);
-const pages = ["index", "about", "subjects", "projects", "contact", "projects/materials-wiki", "projects/db-sim", "docs", "docs/study-guides"];
+const pages = ["index", "about", "subjects", "projects", "contact", "projects/materials-wiki", "projects/db-sim", "docs", "docs/study-guides", "_uk/docs", "_uk/docs/gdpr"];
 
 test("every image has alt text (empty only on the quote-band photo)", () => {
   for (const p of pages) {
     const html = readFileSync(join(out, `${p}.html`), "utf8");
     for (const tag of html.match(/<img\b[^>]*>/g) || []) {
       assert.match(tag, /\balt="/, `${p}: ${tag}`);
-      if (/\balt=""/.test(tag) && !/class="logo"/.test(tag)) assert.equal(p, "index", "empty alt only on the logo and the Home quote-band photo");
+      if (/\balt=""/.test(tag) && !/class="logo"|data-flag=/.test(tag)) assert.equal(p, "index", "empty alt only on the logo, the country flags and the Home quote-band photo");
     }
   }
 });

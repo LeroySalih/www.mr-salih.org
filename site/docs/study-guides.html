@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="/css/fonts.css?v=345d322d">
 <link rel="stylesheet" href="/css/tokens.css?v=52a286c1">
 <link rel="stylesheet" href="/css/site.css?v=3da64012">
-<script type="module" src="/js/site.js?v=7627e1f3"></script>
+<script type="module" src="/js/site.js?v=cb10ae1c"></script>
 </head>
 <body data-page="docs">
 <div style="font-family: Inter, system-ui, sans-serif; color: var(--text); background: var(--bg); overflow: hidden">
@@ -27,7 +27,7 @@
     <a href="/contact" data-page="contact">Contact</a>
   </nav>
   <!--# if expr="$country_switch = on" -->
-  <form class="country-switch" data-country="<!--# echo var="site_country" -->">
+  <div class="country-switch" data-country="<!--# echo var="site_country" -->">
     <img data-flag="sa" src="/images/flags/sa.svg" alt="" width="28" height="21">
     <img data-flag="uk" src="/images/flags/uk.svg" alt="" width="28" height="21">
     <label class="visually-hidden" for="country-switch">Preview the site for</label>
@@ -35,7 +35,7 @@
       <option value="sa">Saudi Arabia</option>
       <option value="uk">United Kingdom</option>
     </select>
-  </form>
+  </div>
   <!--# endif -->
 </header>
 
