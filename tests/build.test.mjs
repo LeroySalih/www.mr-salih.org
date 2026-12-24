@@ -57,20 +57,24 @@ test("home has the five sections and the avatar alt text", () => {
   assert.match(h, /alt="Illustrated avatar of Mr\. Salih holding a tablet with a technical drawing and a cordless drill"/);
 });
 
-test("about has 4 journey steps, 1 [YEARS], teaching since 2017, coding avatar", () => {
+test("about has 4 journey steps, 4 years consulting, teaching since 2017, coding avatar", () => {
   const h = page("about.html");
-  assert.equal((h.match(/\[YEARS\]/g) || []).length, 1);
+  assert.match(h, />4 YEARS<\/p>\s*<h3[^>]*>Management consulting/);
+  assert.doesNotMatch(h, /\[YEARS\]/);
   assert.match(h, /SINCE 2017/);
   assert.match(h, /Teaching in Saudi Arabia/);
   assert.equal((h.match(/<li /g) || []).length >= 4, true);
   assert.match(h, /writing Python code at his desk/);
 });
 
-test("subjects has six ids and keeps placeholders", () => {
+test("subjects has six ids and names the exam boards", () => {
   const h = page("subjects.html");
   for (const id of ["maths", "dt", "cs", "ict", "business", "workshop"]) assert.match(h, new RegExp(`id="${id}"`));
-  assert.match(h, /KS3, KS4 &amp; KS5 · \[EXAM BOARD\]/);
-  assert.match(h, /KS3 · GCSE \(AQA &amp; EDEXCEL\)/);
+  assert.match(h, /KS3, KS4 &amp; KS5 · EDEXCEL/);
+  assert.match(h, /KS3 · GCSE \(EDEXCEL 1DT0\)/);
+  assert.match(h, /KS3 · iGCSE \(AQA &amp; EDEXCEL\)/);
+  assert.match(h, /KS3 · iGCSE \(EDEXCEL 4IT1\)/);
+  assert.match(h, />iGCSE \(EDEXCEL\)</);
 });
 
 test("projects has 5 cards with the right categories", () => {
@@ -174,4 +178,29 @@ test("no page mentions specification points", () => {
   }
   const downloads = readdirSync(join(out, "downloads"), { recursive: true });
   for (const f of downloads) assert.doesNotMatch(f, /\d-\d/, f);
+});
+
+test("no page shows a placeholder in square brackets and capitals, such as [YEARS]", () => {
+  const placeholder = /\[[A-Z][A-Z0-9 &;,.\/'’_-]+\]/;
+  for (const caught of ["[YEARS]", "[EXAM BOARD]", "[DATE & TIME]"]) assert.match(caught, placeholder);
+  for (const allowed of ["[1]", "[data-filter]", "[a note]"]) assert.doesNotMatch(allowed, placeholder);
+  const files = readdirSync(out, { recursive: true }).filter((f) => f.endsWith(".html"));
+  assert.ok(files.length >= 10);
+  // The whole page is searched, so titles, descriptions and alt text count too.
+  for (const f of files) assert.doesNotMatch(page(f).replaceAll("&amp;", "&"), placeholder, f);
+});
+
+test("fonts are served from this site, never from Google", () => {
+  const css = readFileSync(join(out, "css/fonts.css"), "utf8");
+  const files = [...css.matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
+  assert.ok(files.length > 0);
+  for (const f of files) assert.ok(f.startsWith("/fonts/") && existsSync(join(out, f)), f);
+  for (const family of ["Inter", "Fraunces", "Caveat"]) assert.ok(css.includes(`font-family: ${family};`), family);
+  for (const f of readdirSync(out, { recursive: true }).filter((f) => /\.(html|css|js)$/.test(f))) {
+    assert.doesNotMatch(page(f), /fonts\.(googleapis|gstatic)\.com/, f);
+    if (f.endsWith(".html")) assert.match(page(f), /href="\/css\/fonts\.css\?v=[0-9a-f]{8}"/, f);
+  }
+  const csp = readFileSync(join(root, "nginx/security-headers.conf"), "utf8");
+  assert.match(csp, /font-src 'self'/);
+  assert.doesNotMatch(csp, /googleapis|gstatic/);
 });
