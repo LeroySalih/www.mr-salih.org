@@ -2,6 +2,8 @@
 
 Five static pages (Home, About, Subjects, Projects, Contact) served by nginx in Docker Compose.
 
+The site is also live at www.mr-salih.uk, deployed from the `prod` branch after Leroy approves it on the UK dashboard (settings in `deploy/dino-app.json`).
+
 ## Layout
 
 - `src/` page sources and the shared `partials/header.html` and `partials/footer.html`
