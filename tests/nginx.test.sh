@@ -41,7 +41,7 @@ check() {
 code() { curl -s --path-as-is -o /dev/null -w '%{http_code}' -H "Host: $1" -H "Cookie: preview_country=$3" "$base$2"; }
 expect() { local c; c="$(code "$1" "$2" "$3")"; [ "$c" = "$4" ] || { echo "$1$2 cookie=$3 INSTALLATION_COUNTRY=${installed:-}: $c, expected $4"; exit 1; }; }
 files="$(cd site/_uk/docs/gdpr/files && ls)"
-[ "$(wc -l <<<"$files")" -eq 12 ] || { echo "expected 12 GDPR files"; exit 1; }
+[ "$(wc -l <<<"$files")" -eq 14 ] || { echo "expected 14 GDPR files"; exit 1; }
 gdpr_shown() {
   local f; expect "$1" /docs/gdpr "$2" 200
   grep -q 'href="/docs/gdpr"' <<<"$(curl -s -H "Host: $1" -H "Cookie: preview_country=$2" $base/docs)" || { echo "$1/docs has no GDPR link"; exit 1; }
