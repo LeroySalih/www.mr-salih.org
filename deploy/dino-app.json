@@ -1,0 +1,33 @@
+{
+  "name": "www-mr-salih",
+  "repo": "LeroySalih/www.mr-salih.org",
+  "description": "The website (www.mr-salih.org), live on dino.ksa.",
+  "approvers": ["LeroySalih"],
+  "prod": {
+    "manual": true,
+    "server": "dino",
+    "branch": "prod",
+    "dir": "/opt/www.mr-salih.org",
+    "command": "git pull --ff-only && docker compose up -d --force-recreate --wait web",
+    "hostname": "www.mr-salih.org",
+    "service": "http://mr-salih-web:80"
+  },
+  "preview": {
+    "server": "coding",
+    "dir": "/srv/preview/www.mr-salih.org",
+    "command": "docker compose up -d && docker compose restart web && sleep 2 && curl -fsS -o /dev/null 127.0.0.1:8102 && echo OK: preview is up",
+    "hostname": "www-preview.mr-salih.org",
+    "service": "http://www-mr-salih-preview-web:80"
+  },
+  "installations": {
+    "uk": {
+      "server": "prod-uk",
+      "branch": "prod",
+      "dir": "/opt/www-mr-salih",
+      "command": "git pull --ff-only && docker compose up -d --force-recreate --wait web",
+      "timeoutMinutes": 10,
+      "hostname": "www.mr-salih.uk",
+      "service": "http://mr-salih-web:80"
+    }
+  }
+}
