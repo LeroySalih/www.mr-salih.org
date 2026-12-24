@@ -2,7 +2,7 @@
 
 Five static pages (Home, About, Subjects, Projects, Contact) served by nginx in Docker Compose.
 
-The site is also live at www.mr-salih.uk, deployed from the `prod` branch after Leroy approves it on the UK dashboard (settings in `deploy/dino-app.json`).
+The site is also live at www.mr-salih.uk, deployed from the `main` branch after Leroy approves it on the UK dashboard (settings in `deploy/dino-app.json`).
 
 ## Layout
 
@@ -30,7 +30,7 @@ git clone <repo-url> web-site && cd web-site
 docker compose up -d
 ```
 
-Every later deploy:
+Every later deploy is `scripts/deploy.sh`, run by the dashboard agent once Leroy approves it (live follows `main`). By hand:
 
 ```bash
 git pull
