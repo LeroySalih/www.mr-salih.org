@@ -14,7 +14,7 @@ curl -s -H 'Accept-Encoding: gzip' -D - -o /dev/null http://127.0.0.1:8080/css/s
 code() { curl -s -o /dev/null -w '%{http_code}' -H "Host: $1" "http://127.0.0.1:8080$2"; }
 expect() { c=$(code "$1" "$2"); [ "$c" = "$3" ] || { echo "$1$2: $c, expected $3"; exit 1; }; }
 files=$(cd site/_uk/docs/gdpr/files && ls)
-[ "$(echo "$files" | wc -l)" -eq 12 ] || { echo "expected 12 GDPR files"; exit 1; }
+[ "$(echo "$files" | wc -l)" -eq 14 ] || { echo "expected 14 GDPR files"; exit 1; }
 for h in www.mr-salih.uk mr-salih.uk www-preview.mr-salih.org; do
   expect $h /docs/gdpr 200
   curl -s -H "Host: $h" http://127.0.0.1:8080/docs | grep -q 'href="/docs/gdpr"' || { echo "$h/docs has no GDPR link"; exit 1; }

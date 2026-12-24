@@ -19,12 +19,13 @@ const sizes = {
   "school-data-agreement.pdf": 232054, "school-data-agreement.docx": 284870,
   "privacy-notice-schools.pdf": 165972, "privacy-notice-schools.docx": 281163,
   "model-wording-schools.pdf": 161433, "model-wording-schools.docx": 280097,
+  "subprocessor-list.pdf": 141442, "subprocessor-list.docx": 279887,
   "privacy-notice-parents.pdf": 175261, "privacy-notice-parents.docx": 282065,
   "privacy-notice-pupils-7-to-11.pdf": 290656, "privacy-notice-pupils-7-to-11.docx": 424672,
   "privacy-notice-pupils-11-to-18.pdf": 324058, "privacy-notice-pupils-11-to-18.docx": 436532,
 };
 
-test("the 12 documents are the approved files and nothing else is in the folder", () => {
+test("the 14 documents are the approved files and nothing else is in the folder", () => {
   const dir = join(out, "_uk/docs/gdpr/files");
   assert.deepEqual(readdirSync(dir).sort(), Object.keys(sizes).sort());
   for (const [f, size] of Object.entries(sizes)) {

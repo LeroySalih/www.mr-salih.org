@@ -5,7 +5,8 @@
       "documents": [
         { "name": "School data agreement", "version": 2, "about": "The contract covering how we handle a school’s data.", "file": "school-data-agreement" },
         { "name": "Privacy notice for schools", "version": 2, "about": "How we use information about school staff.", "file": "privacy-notice-schools" },
-        { "name": "Model wording for schools", "version": 2, "about": "Text schools can add to their own pupil privacy notices.", "file": "model-wording-schools" }
+        { "name": "Model wording for schools", "version": 2, "about": "Text schools can add to their own pupil privacy notices.", "file": "model-wording-schools" },
+        { "name": "Subprocessor list", "version": 1, "about": "The companies we use to help us handle schools’ data.", "file": "subprocessor-list" }
       ]
     },
     {
