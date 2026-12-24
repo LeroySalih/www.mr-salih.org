@@ -1,14 +1,14 @@
 {
   "name": "www-mr-salih",
   "repo": "LeroySalih/www.mr-salih.org",
-  "description": "The website (www.mr-salih.org), live on dino.ksa.",
+  "description": "The website (www.mr-salih.org), live on dino.ksa, and on prod-uk as www.mr-salih.uk.",
   "approvers": ["LeroySalih"],
   "prod": {
     "manual": true,
     "server": "dino",
-    "branch": "prod",
+    "branch": "main",
     "dir": "/opt/www.mr-salih.org",
-    "command": "git pull --ff-only && docker compose up -d --force-recreate --wait web",
+    "command": "bash scripts/deploy.sh",
     "hostname": "www.mr-salih.org",
     "service": "http://mr-salih-web:80"
   },
@@ -22,9 +22,9 @@
   "installations": {
     "uk": {
       "server": "prod-uk",
-      "branch": "prod",
+      "branch": "main",
       "dir": "/opt/www-mr-salih",
-      "command": "git pull --ff-only && docker compose up -d --force-recreate --wait web",
+      "command": "bash scripts/deploy.sh",
       "timeoutMinutes": 10,
       "hostname": "www.mr-salih.uk",
       "service": "http://mr-salih-web:80"

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Deploy the latest code on the live server (dino.ksa, /opt/www.mr-salih.org, following main). Run
-# by the dashboard agent (app www-mr-salih) once Leroy has approved the deploy on the dashboard:
+# Deploy the latest code on a live server, following main: dino.ksa (/opt/www.mr-salih.org) or
+# prod-uk (/opt/www-mr-salih). Run by that server's dashboard agent (app www-mr-salih) once Leroy
+# has approved the deploy on the dashboard:
 #   1. git pull (fast-forward only), on the branch the dashboard deploys (DEPLOY_BRANCH, main; the
 #      folder switches to it first if it is still on the old prod branch)
 #   2. start nginx if needed and restart it (it serves the committed site/ folder, so a restart

@@ -4,8 +4,10 @@ Static site: edit `src/` and `public/`, then `npm run build` and commit the rebu
 
 - `npm test`: the tests. `scripts/release-test.sh`: everything a change must pass (the "Tests" check
   runs it): the tests, `site/` matches the sources, links, alt text, then the real nginx container.
-- `scripts/deploy.sh`: the live deploy on dino.ksa (pull main, restart nginx, check; a failed check
+- `scripts/deploy.sh`: the live deploy on both servers (pull main, restart nginx, check; a failed check
   goes back to the files that were live before).
+- Live runs on two servers: dino.ksa (www.mr-salih.org) and prod-uk (www.mr-salih.uk). Both follow
+  `main`, and each deploy waits for Leroy's Approve. Settings: `deploy/dino-app.json`.
 
 ## How work moves in this repo (Leroy's rules, 17-12-2026)
 
@@ -22,7 +24,7 @@ The same four steps as every one of Leroy's repos:
    `gh api -X PUT repos/LeroySalih/www.mr-salih.org/pulls/<n>/merge -f merge_method=merge`.
    Never merge a red PR, never merge without his words, and never push `main` directly. If GitHub
    refuses the merge, stop and ask Leroy to press Merge on the PR; don't get round it.
-4. **Leroy approves on the dashboard.** Live (dino.ksa) follows `main`; the dashboard holds each deploy
+4. **Leroy approves on the dashboard.** Live (dino.ksa and prod-uk) follows `main`; the dashboard holds each deploy
    as **Needs approval** until Leroy approves with his passkey, and allows that only once the "Tests" run
    on that commit in `main` passed. After the merge, tell Leroy: "Merged PR <n> into main at
    `<short sha>`; it is waiting for your Approve on the dashboard." If the tests on `main` fail, fix it

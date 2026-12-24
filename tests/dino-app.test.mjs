@@ -16,8 +16,15 @@ test("the UK installation has the right server, branch, folder and hostname", ()
   const { server, branch, dir, hostname } = load().installations.uk;
   assert.deepEqual(
     { server, branch, dir, hostname },
-    { server: "prod-uk", branch: "prod", dir: "/opt/www-mr-salih", hostname: "www.mr-salih.uk" }
+    { server: "prod-uk", branch: "main", dir: "/opt/www-mr-salih", hostname: "www.mr-salih.uk" }
   );
+});
+
+test("both live sites (KSA and UK) follow main and deploy with scripts/deploy.sh", () => {
+  const { prod, installations } = load();
+  for (const { branch, command } of [prod, installations.uk]) {
+    assert.deepEqual({ branch, command }, { branch: "main", command: "bash scripts/deploy.sh" });
+  }
 });
 
 test("the UK service matches the container name and port in docker-compose.yml", () => {
