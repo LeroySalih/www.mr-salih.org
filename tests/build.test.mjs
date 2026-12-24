@@ -71,7 +71,10 @@ test("subjects has six ids and names the exam boards", () => {
   const h = page("subjects.html");
   for (const id of ["maths", "dt", "cs", "ict", "business", "workshop"]) assert.match(h, new RegExp(`id="${id}"`));
   assert.match(h, /KS3, KS4 &amp; KS5 · EDEXCEL/);
-  assert.match(h, /KS3 · GCSE \(AQA &amp; EDEXCEL\)/);
+  assert.match(h, /KS3 · GCSE \(EDEXCEL 1DT0\)/);
+  assert.match(h, /KS3 · iGCSE \(AQA &amp; EDEXCEL\)/);
+  assert.match(h, /KS3 · iGCSE \(EDEXCEL 4IT1\)/);
+  assert.match(h, />iGCSE \(EDEXCEL\)</);
 });
 
 test("projects has 5 cards with the right categories", () => {
