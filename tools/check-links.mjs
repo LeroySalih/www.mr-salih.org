@@ -6,7 +6,7 @@
 // path serves the file itself or the same path plus ".html". A "#id" part must
 // match an id on the target page. Links to https://mr-salih.org (and www.) count
 // as internal. A bare href="#" is a placeholder for a link that isn't ready yet and
-// is allowed.
+// is allowed. Pages in _uk/ are the UK site's: their links look in _uk/ first, then in the shared site.
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, relative, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -45,8 +45,12 @@ export function checkLinks(siteDir) {
     return idCache.get(file);
   };
   // URL path ("/about") -> file on disk, the way nginx would serve it, or null.
-  const serve = (urlPath) => {
+  const serve = (urlPath, uk) => {
     const p = decodeURIComponent(urlPath);
+    if (uk) {
+      const own = serve(`/_uk${p}`, false);
+      if (own) return own;
+    }
     if (p === "/" || p === "") return join(dir, "index.html");
     for (const cand of [p, `${p}.html`]) {
       const f = join(dir, cand);
@@ -61,19 +65,20 @@ export function checkLinks(siteDir) {
     if (!isHtml && !file.endsWith(".css")) continue;
     const text = readFileSync(file, "utf8");
     const pagePath = "/" + relative(dir, file).split("\\").join("/");
+    const uk = pagePath.startsWith("/_uk/");
     for (const raw of isHtml ? refsInHtml(text) : refsInCss(text)) {
       const link = raw.trim();
       if (link === "#") continue; // placeholder for a link that isn't ready yet
       if (/^(mailto|tel|data|javascript):/i.test(link)) continue;
       let url;
       try {
-        url = new URL(link, `https://mr-salih.org${pagePath}`);
+        url = new URL(link, `https://mr-salih.org${uk ? pagePath.slice(4) : pagePath}`);
       } catch {
         broken.push({ from: pagePath, link, reason: "not a valid URL" });
         continue;
       }
       if (!/^https?:$/.test(url.protocol) || !OWN_HOSTS.has(url.hostname)) continue; // external
-      const target = serve(url.pathname);
+      const target = serve(url.pathname, uk);
       if (!target) {
         broken.push({ from: pagePath, link, reason: "no such page or file" });
         continue;
