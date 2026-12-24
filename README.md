@@ -8,7 +8,7 @@ The site is also live at www.mr-salih.uk, deployed from the `prod` branch after 
 
 - `src/` page sources and the shared `partials/header.html` and `partials/footer.html`
 - `src/site.config.json` the contact email (the only place it is written)
-- `public/` CSS (`tokens.css` holds all design tokens), JS and images
+- `public/` CSS (`tokens.css` holds all design tokens, `fonts.css` the font files), JS, images and fonts (served from this site, never from Google)
 - `build.mjs` stitches `src/` and `public/` into `site/` (no dependencies, Node 20+)
 - `site/` generated output, **committed** so the server never needs to build
 - `nginx/` all nginx settings; `docker-compose.yml` runs them
