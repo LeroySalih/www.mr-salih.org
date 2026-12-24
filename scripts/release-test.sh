@@ -17,3 +17,4 @@ docker network create dino-app >/dev/null 2>&1 || true
 docker compose up -d --wait
 curl -fsS -o /dev/null http://127.0.0.1:8080/ && echo "OK: the site answers in its container"
 docker compose down
+sh tests/nginx.test.sh

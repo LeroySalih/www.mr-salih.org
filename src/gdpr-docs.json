@@ -1,0 +1,28 @@
+{
+  "sections": [
+    {
+      "title": "For schools",
+      "documents": [
+        { "name": "School data agreement", "version": 2, "about": "The contract covering how we handle a school’s data.", "file": "school-data-agreement" },
+        { "name": "Privacy notice for schools", "version": 2, "about": "How we use information about school staff.", "file": "privacy-notice-schools" },
+        { "name": "Model wording for schools", "version": 2, "about": "Text schools can add to their own pupil privacy notices.", "file": "model-wording-schools" }
+      ]
+    },
+    {
+      "title": "For parents and carers",
+      "documents": [
+        { "name": "Privacy notice for parents and carers", "version": 2, "file": "privacy-notice-parents" }
+      ]
+    },
+    {
+      "title": "For pupils",
+      "documents": [
+        { "name": "Privacy notice for ages 7 to 11", "version": 2, "file": "privacy-notice-pupils-7-to-11" },
+        { "name": "Privacy notice for ages 11 to 18", "version": 2, "file": "privacy-notice-pupils-11-to-18" }
+      ]
+    }
+  ],
+  "onRequest": [
+    { "name": "Data protection impact assessment (DPIA)" }
+  ]
+}

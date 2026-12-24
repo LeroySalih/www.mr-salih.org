@@ -13,6 +13,14 @@ The site is also live at www.mr-salih.uk, deployed from the `main` branch after 
 - `site/` generated output, **committed** so the server never needs to build
 - `nginx/` all nginx settings; `docker-compose.yml` runs them
 
+## UK-only pages (www.mr-salih.uk)
+
+Both live sites serve the same `site/`. What only the UK site may show goes in `site/_uk/`, which `nginx/conf.d/site.conf` opens for the UK hosts and the preview; on www.mr-salih.org it is "not found".
+
+- `src/_uk/` UK-only pages, `public/_uk/` UK-only files
+- `<!--@uk--> ... <!--@end-uk-->` in a page: a block for the UK copy of that page only (used in `src/docs.html`)
+- `src/gdpr-docs.json` the one list of documents on GDPR Docs, public and on request. The files are in `public/_uk/docs/gdpr/files/`; the on-request documents must never be added to this repository
+
 ## Change the site
 
 ```bash
