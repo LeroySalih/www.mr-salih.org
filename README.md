@@ -2,11 +2,13 @@
 
 Five static pages (Home, About, Subjects, Projects, Contact) served by nginx in Docker Compose.
 
+The site is also live at www.mr-salih.uk, deployed from the `prod` branch after Leroy approves it on the UK dashboard (settings in `deploy/dino-app.json`).
+
 ## Layout
 
 - `src/` page sources and the shared `partials/header.html` and `partials/footer.html`
 - `src/site.config.json` the contact email (the only place it is written)
-- `public/` CSS (`tokens.css` holds all design tokens), JS and images
+- `public/` CSS (`tokens.css` holds all design tokens, `fonts.css` the font files), JS, images and fonts (served from this site, never from Google)
 - `build.mjs` stitches `src/` and `public/` into `site/` (no dependencies, Node 20+)
 - `site/` generated output, **committed** so the server never needs to build
 - `nginx/` all nginx settings; `docker-compose.yml` runs them
@@ -47,4 +49,4 @@ The server already runs a `cloudflared` container on the external `dino-app` net
 
 ## Placeholders still to fill in
 
-`[YEARS]`, `[KEY STAGES]`, `[EXAM BOARD]`, and the URLs for LinkedIn, GitHub and the project cards (shown as inert links until then).
+The URLs for LinkedIn, GitHub and the Kerf, DINO and AI Marking cards on the home page. Their buttons are removed until there is somewhere to link to.
