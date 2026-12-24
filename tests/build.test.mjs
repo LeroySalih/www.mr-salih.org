@@ -177,6 +177,16 @@ test("no page mentions specification points", () => {
   for (const f of downloads) assert.doesNotMatch(f, /\d-\d/, f);
 });
 
+test("no page shows a placeholder in square brackets and capitals, such as [YEARS]", () => {
+  const placeholder = /\[[A-Z][A-Z0-9 &;,.\/'’_-]+\]/;
+  for (const caught of ["[YEARS]", "[EXAM BOARD]", "[DATE & TIME]"]) assert.match(caught, placeholder);
+  for (const allowed of ["[1]", "[data-filter]", "[a note]"]) assert.doesNotMatch(allowed, placeholder);
+  const files = readdirSync(out, { recursive: true }).filter((f) => f.endsWith(".html"));
+  assert.ok(files.length >= 10);
+  // The whole page is searched, so titles, descriptions and alt text count too.
+  for (const f of files) assert.doesNotMatch(page(f).replaceAll("&amp;", "&"), placeholder, f);
+});
+
 test("fonts are served from this site, never from Google", () => {
   const css = readFileSync(join(out, "css/fonts.css"), "utf8");
   const files = [...css.matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
