@@ -57,19 +57,20 @@ test("home has the five sections and the avatar alt text", () => {
   assert.match(h, /alt="Illustrated avatar of Mr\. Salih holding a tablet with a technical drawing and a cordless drill"/);
 });
 
-test("about has 4 journey steps, 1 [YEARS], teaching since 2017, coding avatar", () => {
+test("about has 4 journey steps, 4 years consulting, teaching since 2017, coding avatar", () => {
   const h = page("about.html");
-  assert.equal((h.match(/\[YEARS\]/g) || []).length, 1);
+  assert.match(h, />4 YEARS<\/p>\s*<h3[^>]*>Management consulting/);
+  assert.doesNotMatch(h, /\[YEARS\]/);
   assert.match(h, /SINCE 2017/);
   assert.match(h, /Teaching in Saudi Arabia/);
   assert.equal((h.match(/<li /g) || []).length >= 4, true);
   assert.match(h, /writing Python code at his desk/);
 });
 
-test("subjects has six ids and keeps placeholders", () => {
+test("subjects has six ids and names the exam boards", () => {
   const h = page("subjects.html");
   for (const id of ["maths", "dt", "cs", "ict", "business", "workshop"]) assert.match(h, new RegExp(`id="${id}"`));
-  assert.match(h, /KS3, KS4 &amp; KS5 · \[EXAM BOARD\]/);
+  assert.match(h, /KS3, KS4 &amp; KS5 · EDEXCEL/);
   assert.match(h, /KS3 · GCSE \(AQA &amp; EDEXCEL\)/);
 });
 

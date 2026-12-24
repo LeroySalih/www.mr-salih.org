@@ -47,4 +47,4 @@ The server already runs a `cloudflared` container on the external `dino-app` net
 
 ## Placeholders still to fill in
 
-`[YEARS]`, `[KEY STAGES]`, `[EXAM BOARD]`, and the URLs for LinkedIn, GitHub and the project cards (shown as inert links until then).
+The URLs for LinkedIn, GitHub and the Kerf, DINO and AI Marking cards on the home page. Their buttons are removed until there is somewhere to link to.
