@@ -50,3 +50,9 @@ The server already runs a `cloudflared` container on the external `dino-app` net
 ## Placeholders still to fill in
 
 The URLs for LinkedIn, GitHub and the Kerf, DINO and AI Marking cards on the home page. Their buttons are removed until there is somewhere to link to.
+
+## Which country a site is for
+
+nginx works out `$site_country` (`uk` or `sa`) for each request, in `nginx/conf.d/country.conf`: `INSTALLATION_COUNTRY` if it is set (in the server's `.env` file, next to `docker-compose.yml`), otherwise the live host name (`mr-salih.uk` or `mr-salih.org`). On the preview, a flag and drop-down in the header let the reviewer switch country. They are never there when `INSTALLATION_COUNTRY` is set, nor on the live host names.
+
+To show part of a page in one country only, wrap it in `<!--# if expr="$site_country = uk" -->` and `<!--# endif -->` (these can't be nested). To keep a whole address to one country, use `if ($site_country != uk) { return 404; }` in its nginx location. Every answer names its country in the `X-Site-Country` header.

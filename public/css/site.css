@@ -14,6 +14,13 @@ html { scroll-behavior: smooth; }
 .site-nav a:hover { color: var(--dark); }
 .site-nav a[aria-current="page"] { color: var(--deep); border-bottom-color: var(--deep); }
 
+/* Preview only: flag and country drop-down in the header */
+.country-switch { display: flex; align-items: center; gap: 10px; }
+.country-switch img { border-radius: 3px; box-shadow: 0 0 0 1px var(--field-border); }
+.country-switch[data-country="uk"] [data-flag="sa"], .country-switch[data-country="sa"] [data-flag="uk"] { display: none; }
+.country-switch select { min-height: 44px; padding: 0 12px; border-radius: 999px; font-family: var(--font-body); font-size: 14px; font-weight: 500; cursor: pointer; background: var(--white); color: var(--text); border: 1.5px solid var(--field-border); }
+.country-switch select:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+
 /* Project filter pills */
 .pill { min-height: 44px; padding: 0 20px; border-radius: 999px; font-family: var(--font-body); font-size: 14px; font-weight: 500; cursor: pointer; background: var(--white); color: var(--text); border: 1.5px solid var(--field-border); }
 .pill[aria-pressed="true"] { background: var(--primary); color: var(--white); border-color: var(--primary); }

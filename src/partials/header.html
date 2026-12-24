@@ -11,4 +11,15 @@
     <a href="/docs" data-page="docs">Docs</a>
     <a href="/contact" data-page="contact">Contact</a>
   </nav>
+  <!--# if expr="$country_switch = on" -->
+  <form class="country-switch" data-country="<!--# echo var="site_country" -->">
+    <img data-flag="sa" src="/images/flags/sa.svg" alt="" width="28" height="21">
+    <img data-flag="uk" src="/images/flags/uk.svg" alt="" width="28" height="21">
+    <label class="visually-hidden" for="country-switch">Preview the site for</label>
+    <select id="country-switch" autocomplete="off">
+      <option value="sa">Saudi Arabia</option>
+      <option value="uk">United Kingdom</option>
+    </select>
+  </form>
+  <!--# endif -->
 </header>

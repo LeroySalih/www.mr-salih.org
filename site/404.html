@@ -7,7 +7,7 @@
 <meta name="description" content="This page does not exist.">
 <link rel="stylesheet" href="/css/fonts.css?v=345d322d">
 <link rel="stylesheet" href="/css/tokens.css?v=52a286c1">
-<link rel="stylesheet" href="/css/site.css?v=2de401de">
+<link rel="stylesheet" href="/css/site.css?v=3da64012">
 </head>
 <body data-page="none">
 <header style="max-width: 1200px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
@@ -23,6 +23,17 @@
     <a href="/docs" data-page="docs">Docs</a>
     <a href="/contact" data-page="contact">Contact</a>
   </nav>
+  <!--# if expr="$country_switch = on" -->
+  <form class="country-switch" data-country="<!--# echo var="site_country" -->">
+    <img data-flag="sa" src="/images/flags/sa.svg" alt="" width="28" height="21">
+    <img data-flag="uk" src="/images/flags/uk.svg" alt="" width="28" height="21">
+    <label class="visually-hidden" for="country-switch">Preview the site for</label>
+    <select id="country-switch" autocomplete="off">
+      <option value="sa">Saudi Arabia</option>
+      <option value="uk">United Kingdom</option>
+    </select>
+  </form>
+  <!--# endif -->
 </header>
 
 <main style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 96px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">

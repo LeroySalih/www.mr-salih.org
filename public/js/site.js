@@ -15,4 +15,19 @@ export function initFilters(root = document) {
     });
   }
 }
-if (typeof document !== "undefined") initFilters(document);
+/* Preview only: the country drop-down in the header. nginx leaves it out of the live pages and
+   ignores the cookie there (nginx/conf.d/country.conf). */
+export function initCountrySwitch(root = document, reload = () => location.reload()) {
+  const form = root.querySelector(".country-switch");
+  if (!form) return;
+  const select = form.querySelector("select");
+  select.value = form.dataset.country;
+  select.addEventListener("change", () => {
+    root.cookie = `preview_country=${select.value}; path=/; max-age=31536000; samesite=lax`;
+    reload();
+  });
+}
+if (typeof document !== "undefined") {
+  initFilters(document);
+  initCountrySwitch(document);
+}

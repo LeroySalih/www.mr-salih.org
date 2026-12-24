@@ -7,8 +7,8 @@
 <meta name="description" content="Free GCSE Design and Technology (Edexcel 1DT0) study guides from Mr. Salih: 5 day study plans for materials and systems, to download as PDFs.">
 <link rel="stylesheet" href="/css/fonts.css?v=345d322d">
 <link rel="stylesheet" href="/css/tokens.css?v=52a286c1">
-<link rel="stylesheet" href="/css/site.css?v=2de401de">
-<script type="module" src="/js/site.js?v=9b447212"></script>
+<link rel="stylesheet" href="/css/site.css?v=3da64012">
+<script type="module" src="/js/site.js?v=7627e1f3"></script>
 </head>
 <body data-page="docs">
 <div style="font-family: Inter, system-ui, sans-serif; color: var(--text); background: var(--bg); overflow: hidden">
@@ -26,6 +26,17 @@
     <a href="/docs" data-page="docs" aria-current="page">Docs</a>
     <a href="/contact" data-page="contact">Contact</a>
   </nav>
+  <!--# if expr="$country_switch = on" -->
+  <form class="country-switch" data-country="<!--# echo var="site_country" -->">
+    <img data-flag="sa" src="/images/flags/sa.svg" alt="" width="28" height="21">
+    <img data-flag="uk" src="/images/flags/uk.svg" alt="" width="28" height="21">
+    <label class="visually-hidden" for="country-switch">Preview the site for</label>
+    <select id="country-switch" autocomplete="off">
+      <option value="sa">Saudi Arabia</option>
+      <option value="uk">United Kingdom</option>
+    </select>
+  </form>
+  <!--# endif -->
 </header>
 
 

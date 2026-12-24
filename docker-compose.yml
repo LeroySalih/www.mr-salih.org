@@ -8,6 +8,9 @@ services:
     image: nginx:alpine
     container_name: mr-salih-web
     restart: unless-stopped
+    environment:
+      # uk or sa. Optional: when empty, the host name decides (see nginx/conf.d/country.conf).
+      INSTALLATION_COUNTRY: ${INSTALLATION_COUNTRY:-}
     volumes:
       - ./site:/usr/share/nginx/html:ro
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
