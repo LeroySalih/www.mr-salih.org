@@ -65,10 +65,11 @@ test("only the UK docs page links to GDPR Docs; no shared page mentions it", () 
   }
 });
 
-test("nginx gives the UK pages to the UK hosts and the preview only", () => {
+test("nginx opens the UK pages by $site_country, which only the live UK host names set to uk", () => {
   const conf = readFileSync(join(root, "nginx/conf.d/site.conf"), "utf8");
-  const hosts = [...conf.matchAll(/^\s*(\S+)\s+uk;/gm)].map((m) => m[1]);
-  assert.deepEqual(hosts, ["mr-salih.uk", "www.mr-salih.uk", "www-preview.mr-salih.org"]);
-  assert.match(conf, /map \$host \$site_country \{\s*default\s+sa;/);
   assert.match(conf, /map \$site_country \$uk_root \{\s*default\s+\/_not-uk;/);
+  const country = readFileSync(join(root, "nginx/conf.d/country.conf"), "utf8");
+  const hosts = [...country.matchAll(/^\s*(\S+\.\S+)\s+uk;/gm)].map((m) => m[1]);
+  assert.deepEqual(hosts, ["mr-salih.uk", "www.mr-salih.uk"]);
+  assert.match(country, /\$site_country \{\s*default\s+sa;/);
 });

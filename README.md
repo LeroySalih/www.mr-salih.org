@@ -15,7 +15,7 @@ The site is also live at www.mr-salih.uk, deployed from the `main` branch after 
 
 ## UK-only pages (www.mr-salih.uk)
 
-Both live sites serve the same `site/`. What only the UK site may show goes in `site/_uk/`, which `nginx/conf.d/site.conf` opens for the UK hosts and the preview; on www.mr-salih.org it is "not found".
+Both live sites serve the same `site/`. What only the UK site may show goes in `site/_uk/`, which `nginx/conf.d/site.conf` opens where `$site_country` is `uk` (see below); on www.mr-salih.org it is "not found".
 
 - `src/_uk/` UK-only pages, `public/_uk/` UK-only files
 - `<!--@uk--> ... <!--@end-uk-->` in a page: a block for the UK copy of that page only (used in `src/docs.html`)
@@ -58,3 +58,9 @@ The server already runs a `cloudflared` container on the external `dino-app` net
 ## Placeholders still to fill in
 
 The URLs for LinkedIn, GitHub and the Kerf, DINO and AI Marking cards on the home page. Their buttons are removed until there is somewhere to link to.
+
+## Which country a site is for
+
+nginx works out `$site_country` (`uk` or `sa`) for each request, in `nginx/conf.d/country.conf`: `INSTALLATION_COUNTRY` if it is set (in the server's `.env` file, next to `docker-compose.yml`), otherwise the live host name (`mr-salih.uk` or `mr-salih.org`). On the preview, a flag and drop-down in the header let the reviewer switch country (it starts on the UK). They are never there when `INSTALLATION_COUNTRY` is set, nor on the live host names.
+
+For UK-only pages and files, see above. To show part of a shared page (such as the header) in one country only, wrap it in `<!--# if expr="$site_country = uk" -->` and `<!--# endif -->` (these can't be nested). To keep a whole address to one country, use `if ($site_country != uk) { return 404; }` in its nginx location. Every answer names its country in the `X-Site-Country` header.

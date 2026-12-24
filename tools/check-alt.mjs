@@ -5,8 +5,8 @@
 // Rules:
 // - Every <img>, <input type="image"> and <area> needs an alt attribute.
 // - alt="" (decorative) is allowed only for the images in DECORATIVE below: each
-//   sits right next to the words "Mr. Salih", so a screen reader would only hear
-//   the name twice. Any other image needs real alt text.
+//   sits right next to words that say the same, so a screen reader would only hear
+//   them twice. Any other image needs real alt text.
 // - Real alt text can't be a file name or a placeholder like "image" or "photo".
 // - An inline <svg> must either be hidden from screen readers (aria-hidden="true")
 //   or be named (role="img" with aria-label, aria-labelledby or a <title>).
@@ -17,6 +17,8 @@ import { fileURLToPath } from "node:url";
 // Images allowed to have alt="": src -> pages where that's OK ("*" = every page).
 export const DECORATIVE = {
   "/images/logo.png": ["*"], // header and footer logo, beside the "Mr. Salih" name
+  "/images/flags/sa.svg": ["*"], // preview-only flag, beside the drop-down that names the country
+  "/images/flags/uk.svg": ["*"],
   "/images/avatar-tablet-drill.webp": ["/index.html"], // Home quote-band photo, beside the name
 };
 
