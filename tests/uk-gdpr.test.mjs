@@ -16,13 +16,13 @@ const text = (html) => main(html).replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
 
 // Exact sizes of the approved documents.
 const sizes = {
-  "school-data-agreement.pdf": 232054, "school-data-agreement.docx": 284870,
-  "privacy-notice-schools.pdf": 165972, "privacy-notice-schools.docx": 281163,
-  "model-wording-schools.pdf": 161433, "model-wording-schools.docx": 280097,
-  "subprocessor-list.pdf": 141442, "subprocessor-list.docx": 279887,
-  "privacy-notice-parents.pdf": 175261, "privacy-notice-parents.docx": 282065,
-  "privacy-notice-pupils-7-to-11.pdf": 290656, "privacy-notice-pupils-7-to-11.docx": 424672,
-  "privacy-notice-pupils-11-to-18.pdf": 324058, "privacy-notice-pupils-11-to-18.docx": 436532,
+  "school-data-agreement.pdf": 114997, "school-data-agreement.docx": 284913,
+  "privacy-notice-schools.pdf": 69169, "privacy-notice-schools.docx": 281199,
+  "model-wording-schools.pdf": 161424, "model-wording-schools.docx": 280099,
+  "subprocessor-list.pdf": 50309, "subprocessor-list.docx": 279919,
+  "privacy-notice-parents.pdf": 178697, "privacy-notice-parents.docx": 282274,
+  "privacy-notice-pupils-7-to-11.pdf": 296638, "privacy-notice-pupils-7-to-11.docx": 424846,
+  "privacy-notice-pupils-11-to-18.pdf": 326552, "privacy-notice-pupils-11-to-18.docx": 436927,
 };
 
 test("the 14 documents are the approved files and nothing else is in the folder", () => {
@@ -39,6 +39,20 @@ test("GDPR Docs links to every document in a new tab, named with PDF or Word", (
   const links = [...h.matchAll(/<a href="\/docs\/gdpr\/files\/([^"]+)" target="_blank" rel="noopener"[^>]*>([^<]+)</g)];
   assert.deepEqual(links.map((m) => m[1]).sort(), Object.keys(sizes).sort());
   for (const [, file, label] of links) assert.match(label, file.endsWith(".pdf") ? /\w \(PDF\)$/ : /\w \(Word\)$/);
+});
+
+test("GDPR Docs shows the version or date printed in each document", () => {
+  const h = page("_uk/docs/gdpr.html");
+  const shown = [...h.matchAll(/<h3[^>]*>([^<]+)<\/h3>\s*<p[^>]*>(Version \d+|Updated [^.<]+)/g)].map((m) => [m[1], m[2]]);
+  assert.deepEqual(shown, [
+    ["School data agreement", "Version 3"],
+    ["Privacy notice for schools", "Version 3"],
+    ["Model wording for schools", "Updated 27 December 2026"],
+    ["Subprocessor list", "Version 2"],
+    ["Privacy notice for parents and carers", "Version 4"],
+    ["Privacy notice for ages 7 to 11", "Version 3"],
+    ["Privacy notice for ages 11 to 18", "Version 3"],
+  ]);
 });
 
 test("GDPR Docs has its sections in order and names no person", () => {
