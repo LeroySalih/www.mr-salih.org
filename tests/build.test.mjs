@@ -53,7 +53,7 @@ test("home has the five sections and the avatar alt text", () => {
   const order = ["Hello, I’m", ">About Me<", "Selected Projects", "What I Teach", "Design it. Make it. Test it."].map((t) => h.indexOf(t));
   assert.ok(order.every((i) => i > 0) && order.every((v, i) => i === 0 || v > order[i - 1]), order.join());
   assert.equal((h.match(/<h1/g) || []).length, 1);
-  assert.equal((h.match(/<article/g) || []).length, 3);
+  assert.equal((h.match(/<article/g) || []).length, 2);
   assert.match(h, /alt="Illustrated avatar of Mr\. Salih holding a tablet with a technical drawing and a cordless drill"/);
 });
 
@@ -77,10 +77,25 @@ test("subjects has six ids and names the exam boards", () => {
   assert.match(h, />iGCSE \(EDEXCEL\)</);
 });
 
-test("projects has 5 cards with the right categories", () => {
-  const h = page("projects.html");
-  const cats = [...h.matchAll(/<article data-category="(\w+)"/g)].map((m) => m[1]);
-  assert.deepEqual(cats, ["dt", "dt", "web", "web", "web"]);
+test("Maths Ranger and Reading Ranger are the only projects, each linked to its own country's address", () => {
+  // What nginx makes of the country blocks is checked in tests/nginx.test.sh, against the real container.
+  for (const f of ["index.html", "projects.html"]) {
+    const cards = page(f).match(/<article[\s\S]*?<\/article>/g);
+    assert.equal(cards.length, 2, f);
+    for (const [i, app] of ["maths-ranger", "reading-ranger"].entries()) {
+      const [, uk, sa] = /<!--# if expr="\$site_country = uk" -->([\s\S]*?)<!--# else -->([\s\S]*?)<!--# endif -->/.exec(cards[i]);
+      const hrefs = (h) => [...h.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+      assert.deepEqual(hrefs(uk), [`https://${app}.mr-salih.uk/`], f);
+      assert.deepEqual(hrefs(sa), [`https://${app}.mr-salih.org/`], f);
+      assert.equal(hrefs(cards[i]).length, 2, f);
+    }
+  }
+});
+
+test("no page mentions a project that was taken off the site", () => {
+  for (const f of readdirSync(out, { recursive: true }).filter((f) => f.endsWith(".html") && !f.startsWith("_uk")))
+    assert.doesNotMatch(page(f), /\bKerf\b|\bDINO\b|\bUMS\b|Materials Wiki|Database Practice|AI Marking|data-filter/, f);
+  assert.ok(!existsSync(join(out, "projects")));
 });
 
 test("contact has no form and shows the location", () => {
@@ -92,13 +107,8 @@ test("contact has no form and shows the location", () => {
   assert.match(h, /I can help with/);
 });
 
-test("hidden filter cards beat inline display styles", () => {
-  const css = readFileSync(join(out, "css/site.css"), "utf8");
-  assert.match(css, /\[data-category\]\[hidden\]\s*\{\s*display:\s*none\s*!important/);
-});
-
 test("footer shows the location on every page", () => {
-  for (const f of ["index.html", "about.html", "subjects.html", "projects.html", "contact.html", "404.html", "projects/materials-wiki.html", "projects/db-sim.html", "docs.html", "docs/study-guides.html"]) {
+  for (const f of ["index.html", "about.html", "subjects.html", "projects.html", "contact.html", "404.html", "docs.html", "docs/study-guides.html"]) {
     const h = page(f);
     assert.doesNotMatch(h, /\[YOUR LOCATION\]/, f);
     assert.match(h, /<footer[\s\S]*Saudi Arabia[\s\S]*<\/footer>/, f);
@@ -124,35 +134,6 @@ test("css and js links carry a content hash", () => {
     assert.match(html, /href="\/css\/site\.css\?v=[0-9a-f]{8}"/, p);
     assert.match(html, /src="\/js\/site\.js\?v=[0-9a-f]{8}"/, p);
   }
-});
-
-test("materials wiki project page is built, linked from projects and marks Projects as current", () => {
-  const h = page("projects/materials-wiki.html");
-  assert.match(h, /<h1[^>]*>Materials <span[^>]*>Wiki<\/span><\/h1>/);
-  assert.match(h, /href="https:\/\/materials-wiki\.mr-salih\.org\/"/);
-  const marked = [...h.matchAll(/<a href="([^"]+)"[^>]*aria-current="page"/g)].map((m) => m[1]);
-  assert.deepEqual(marked, ["/projects"]);
-  for (const img of h.matchAll(/src="\/images\/([^"]+)"/g)) assert.ok(existsSync(join(out, "images", img[1])), img[1]);
-  assert.match(page("projects.html"), /href="\/projects\/materials-wiki"/);
-  assert.ok(existsSync(join(out, "images/materials-wiki-thumb.webp")));
-});
-
-test("materials wiki page and card do not mention past papers", () => {
-  const card = /<article[^>]*>(?:(?!<\/article>)[\s\S])*Materials Wiki[\s\S]*?<\/article>/.exec(page("projects.html"))[0];
-  for (const h of [page("projects/materials-wiki.html"), card]) {
-    assert.doesNotMatch(h, /past paper|exam question|mark scheme|materials-papers/i);
-  }
-});
-
-test("database practice project page is built, linked from projects and marks Projects as current", () => {
-  const h = page("projects/db-sim.html");
-  assert.match(h, /<h1[^>]*>Database <span[^>]*>Practice<\/span><\/h1>/);
-  assert.match(h, /href="https:\/\/db-sim\.mr-salih\.org\/"/);
-  const marked = [...h.matchAll(/<a href="([^"]+)"[^>]*aria-current="page"/g)].map((m) => m[1]);
-  assert.deepEqual(marked, ["/projects"]);
-  for (const img of h.matchAll(/src="\/images\/([^"]+)"/g)) assert.ok(existsSync(join(out, "images", img[1])), img[1]);
-  assert.match(page("projects.html"), /href="\/projects\/db-sim"/);
-  assert.ok(existsSync(join(out, "images/db-sim-thumb.webp")));
 });
 
 test("Docs is in the menu, lists Study Guides, and every study plan PDF downloads", () => {
