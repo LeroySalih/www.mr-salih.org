@@ -55,9 +55,9 @@ The server already runs a `cloudflared` container on the external `dino-app` net
 3. In the Cloudflare dashboard turn off Email Address Obfuscation and Rocket Loader (they inject scripts that the site's security policy blocks and would break the email link).
 4. Once it works, the `ports:` entry on `web` (127.0.0.1:8080) can be removed. It is only for `curl` checks on the server.
 
-## Placeholders still to fill in
+## Projects
 
-The URLs for LinkedIn, GitHub and the Kerf, DINO and AI Marking cards on the home page. Their buttons are removed until there is somewhere to link to.
+Home and Projects show only Maths Ranger and Reading Ranger. The UK site links to their `mr-salih.uk` addresses and any other to `mr-salih.org`.
 
 ## Which country a site is for
 

@@ -14,8 +14,8 @@ start() {
 
 start ""
 got=""
-for p in / /about /subjects /projects /projects/materials-wiki /docs /docs/study-guides /downloads/study-guides/5-day-study-plan-metals.pdf /images/flags/uk.svg /contact /nope; do got="$got $(curl -s -o /dev/null -w '%{http_code}' $base$p)"; done
-[ "$got" = " 200 200 200 200 200 200 200 200 200 200 404" ] || { echo "status codes: $got"; exit 1; }
+for p in / /about /subjects /projects /docs /docs/study-guides /downloads/study-guides/5-day-study-plan-metals.pdf /images/flags/uk.svg /contact /projects/materials-wiki /projects/db-sim /nope; do got="$got $(curl -s -o /dev/null -w '%{http_code}' $base$p)"; done
+[ "$got" = " 200 200 200 200 200 200 200 200 200 404 404 404" ] || { echo "status codes: $got"; exit 1; }
 gz="$(curl -s -H 'Accept-Encoding: gzip' -D - -o /dev/null $base/css/site.css)"
 grep -qi 'content-encoding: gzip' <<<"$gz" || { echo "no gzip"; exit 1; }
 
@@ -23,7 +23,7 @@ grep -qi 'content-encoding: gzip' <<<"$gz" || { echo "no gzip"; exit 1; }
 # Expects the country the site is for, and whether the page has the drop-down.
 check() {
   local host="$1" cookie="$2" want="$3" page head country switch
-  for path in / /docs /docs/study-guides /nope; do
+  for path in / /projects /docs /docs/study-guides /nope; do
     page="$(curl -s -H "Host: $host" -H "Cookie: preview_country=$cookie" $base$path)"
     head="$(curl -s -o /dev/null -D - -H "Host: $host" -H "Cookie: preview_country=$cookie" $base$path)"
     country="$(tr -d '\r' <<<"$head" | sed -n 's/^X-Site-Country: //p')"
@@ -34,6 +34,12 @@ check() {
     fi
     grep -q '</html>' <<<"$page" && ! grep -q '<!--#' <<<"$page" || { echo "$host$path: page cut short or has a raw include"; exit 1; }
     [ "$country, $switch" = "$want" ] || { echo "$host$path cookie=$cookie INSTALLATION_COUNTRY=${installed:-}: expected $want, got $country, $switch"; exit 1; }
+    # Home and Projects link to the two apps at this country's address, and never at the other's.
+    if [ $path = / ] || [ $path = /projects ]; then
+      local tld=org links; [ "$country" != uk ] || tld=uk
+      links="$(grep -o 'https://[a-z]*-ranger[^"]*' <<<"$page" | tr '\n' ' ')"
+      [ "$links" = "https://maths-ranger.mr-salih.$tld/ https://reading-ranger.mr-salih.$tld/ " ] || { echo "$host$path for $country links to: $links"; exit 1; }
+    fi
   done
 }
 

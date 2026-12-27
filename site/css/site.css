@@ -21,12 +21,6 @@ html { scroll-behavior: smooth; }
 .country-switch select { min-height: 44px; padding: 0 12px; border-radius: 999px; font-family: var(--font-body); font-size: 14px; font-weight: 500; cursor: pointer; background: var(--white); color: var(--text); border: 1.5px solid var(--field-border); }
 .country-switch select:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
 
-/* Project filter pills */
-.pill { min-height: 44px; padding: 0 20px; border-radius: 999px; font-family: var(--font-body); font-size: 14px; font-weight: 500; cursor: pointer; background: var(--white); color: var(--text); border: 1.5px solid var(--field-border); }
-.pill[aria-pressed="true"] { background: var(--primary); color: var(--white); border-color: var(--primary); }
-[data-category][hidden] { display: none !important; }
-a[aria-disabled="true"] { cursor: default; }
-
 /* Phone widths (390px): the reference's roomy card padding and large numbers overflow, so tighten them. */
 @media (max-width: 480px) {
   section > div[style*="padding: 48px"], section > div[style*="padding: 40px"] { padding: 20px !important; }
