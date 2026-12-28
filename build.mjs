@@ -44,12 +44,14 @@ ${documents.map(gdprDocument).join("\n")}
 </section>`).join("\n");
 }
 
-function gdprDocument({ name, version, about, file }) {
+// A document that carries only a date, not a version number, has "updated" in place of "version".
+function gdprDocument({ name, version, updated, about, file }) {
+  const edition = version ? `Version ${version}` : `Updated ${updated}`;
   const links = FORMATS.map(([ext, label]) =>
     `          <li><a href="/docs/gdpr/files/${file}.${ext}" target="_blank" rel="noopener" style="display: inline-block; padding: 10px 0; font-size: 15px; font-weight: 600">${esc(name)} (${label})<span class="visually-hidden"> (opens in a new tab)</span></a></li>`);
   return `      <li style="background: var(--tile); border-radius: 18px; padding: 22px">
         <h3 style="margin: 0 0 4px; font-size: 17px; font-weight: 700">${esc(name)}</h3>
-        <p style="margin: 0 0 8px; font-size: 14px; line-height: 1.6; color: var(--muted)">Version ${esc(version)}${about ? `. ${esc(about)}` : ""}</p>
+        <p style="margin: 0 0 8px; font-size: 14px; line-height: 1.6; color: var(--muted)">${esc(edition)}${about ? `. ${esc(about)}` : ""}</p>
         <ul style="list-style: none; margin: 0; padding: 0">
 ${links.join("\n")}
         </ul>
