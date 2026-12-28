@@ -22,7 +22,7 @@ const sizes = {
   "subprocessor-list.pdf": 50309, "subprocessor-list.docx": 279919,
   "privacy-notice-parents.pdf": 178697, "privacy-notice-parents.docx": 282274,
   "privacy-notice-pupils-7-to-11.pdf": 296638, "privacy-notice-pupils-7-to-11.docx": 424846,
-  "privacy-notice-pupils-11-to-18.pdf": 326552, "privacy-notice-pupils-11-to-18.docx": 436927,
+  "privacy-notice-pupils-11-to-18.pdf": 326417, "privacy-notice-pupils-11-to-18.docx": 436910,
 };
 
 test("the 14 documents are the approved files and nothing else is in the folder", () => {
@@ -51,7 +51,7 @@ test("GDPR Docs shows the version or date printed in each document", () => {
     ["Subprocessor list", "Version 2"],
     ["Privacy notice for parents and carers", "Version 4"],
     ["Privacy notice for ages 7 to 11", "Version 3"],
-    ["Privacy notice for ages 11 to 18", "Version 3"],
+    ["Privacy notice for ages 11 to 18", "Version 4"],
   ]);
 });
 
