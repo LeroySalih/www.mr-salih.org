@@ -3,23 +3,23 @@
     {
       "title": "For schools",
       "documents": [
-        { "name": "School data agreement", "version": 4, "about": "The contract covering how we handle a school’s data.", "file": "school-data-agreement" },
+        { "name": "School data agreement", "version": 5, "about": "The contract covering how we handle a school’s data.", "file": "school-data-agreement" },
         { "name": "Privacy notice for schools", "version": 3, "about": "How we use information about school staff.", "file": "privacy-notice-schools" },
         { "name": "Model wording for schools", "updated": "27 December 2026", "about": "Text schools can add to their own pupil privacy notices.", "file": "model-wording-schools" },
-        { "name": "Subprocessor list", "version": 2, "about": "The companies we use to help us handle schools’ data.", "file": "subprocessor-list" }
+        { "name": "Subprocessor list", "version": 3, "about": "The companies we use to help us handle schools’ data.", "file": "subprocessor-list" }
       ]
     },
     {
       "title": "For parents and carers",
       "documents": [
-        { "name": "Privacy notice for parents and carers", "version": 4, "file": "privacy-notice-parents" }
+        { "name": "Privacy notice for parents and carers", "version": 5, "file": "privacy-notice-parents" }
       ]
     },
     {
       "title": "For pupils",
       "documents": [
         { "name": "Privacy notice for ages 7 to 11", "version": 3, "file": "privacy-notice-pupils-7-to-11" },
-        { "name": "Privacy notice for ages 11 to 18", "version": 3, "file": "privacy-notice-pupils-11-to-18" }
+        { "name": "Privacy notice for ages 11 to 18", "version": 4, "file": "privacy-notice-pupils-11-to-18" }
       ]
     }
   ],
