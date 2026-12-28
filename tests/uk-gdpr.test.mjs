@@ -16,7 +16,7 @@ const text = (html) => main(html).replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
 
 // Exact sizes of the approved documents.
 const sizes = {
-  "school-data-agreement.pdf": 114997, "school-data-agreement.docx": 284913,
+  "school-data-agreement.pdf": 232191, "school-data-agreement.docx": 284913,
   "privacy-notice-schools.pdf": 69169, "privacy-notice-schools.docx": 281199,
   "model-wording-schools.pdf": 161424, "model-wording-schools.docx": 280099,
   "subprocessor-list.pdf": 50309, "subprocessor-list.docx": 279919,
@@ -45,7 +45,7 @@ test("GDPR Docs shows the version or date printed in each document", () => {
   const h = page("_uk/docs/gdpr.html");
   const shown = [...h.matchAll(/<h3[^>]*>([^<]+)<\/h3>\s*<p[^>]*>(Version \d+|Updated [^.<]+)/g)].map((m) => [m[1], m[2]]);
   assert.deepEqual(shown, [
-    ["School data agreement", "Version 3"],
+    ["School data agreement", "Version 4"],
     ["Privacy notice for schools", "Version 3"],
     ["Model wording for schools", "Updated 27 December 2026"],
     ["Subprocessor list", "Version 2"],
