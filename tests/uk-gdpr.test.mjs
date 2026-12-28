@@ -16,13 +16,13 @@ const text = (html) => main(html).replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
 
 // Exact sizes of the approved documents.
 const sizes = {
-  "school-data-agreement.pdf": 232191, "school-data-agreement.docx": 284913,
+  "school-data-agreement.pdf": 232231, "school-data-agreement.docx": 284939,
   "privacy-notice-schools.pdf": 69169, "privacy-notice-schools.docx": 281199,
   "model-wording-schools.pdf": 161424, "model-wording-schools.docx": 280099,
-  "subprocessor-list.pdf": 50309, "subprocessor-list.docx": 279919,
-  "privacy-notice-parents.pdf": 178697, "privacy-notice-parents.docx": 282274,
+  "subprocessor-list.pdf": 144921, "subprocessor-list.docx": 279942,
+  "privacy-notice-parents.pdf": 178839, "privacy-notice-parents.docx": 282305,
   "privacy-notice-pupils-7-to-11.pdf": 296638, "privacy-notice-pupils-7-to-11.docx": 424846,
-  "privacy-notice-pupils-11-to-18.pdf": 326417, "privacy-notice-pupils-11-to-18.docx": 436910,
+  "privacy-notice-pupils-11-to-18.pdf": 326507, "privacy-notice-pupils-11-to-18.docx": 436949,
 };
 
 test("the 14 documents are the approved files and nothing else is in the folder", () => {
@@ -45,11 +45,11 @@ test("GDPR Docs shows the version or date printed in each document", () => {
   const h = page("_uk/docs/gdpr.html");
   const shown = [...h.matchAll(/<h3[^>]*>([^<]+)<\/h3>\s*<p[^>]*>(Version \d+|Updated [^.<]+)/g)].map((m) => [m[1], m[2]]);
   assert.deepEqual(shown, [
-    ["School data agreement", "Version 4"],
+    ["School data agreement", "Version 5"],
     ["Privacy notice for schools", "Version 3"],
     ["Model wording for schools", "Updated 27 December 2026"],
-    ["Subprocessor list", "Version 2"],
-    ["Privacy notice for parents and carers", "Version 4"],
+    ["Subprocessor list", "Version 3"],
+    ["Privacy notice for parents and carers", "Version 5"],
     ["Privacy notice for ages 7 to 11", "Version 3"],
     ["Privacy notice for ages 11 to 18", "Version 4"],
   ]);
