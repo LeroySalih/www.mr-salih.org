@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects — Mr. Salih</title>
-<meta name="description" content="Software tools for schools built by Mr. Salih: Kerf, Materials Wiki, DINO, UMS and Database Practice.">
+<meta name="description" content="Software tools for schools built by Mr. Salih: Maths Ranger and Reading Ranger.">
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/site.css">
@@ -25,100 +25,52 @@
 
 <section style="max-width: 1200px; margin: 0 auto; padding: 0 32px 96px">
   <div style="background: var(--card-alt); border: 1px solid var(--border); border-radius: 28px; padding: 40px">
-    <div role="group" aria-label="Filter projects" data-filter-group style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px">
-      <button type="button" class="pill" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="pill" data-filter="dt" aria-pressed="false">Design &amp; Technology</button>
-        <button type="button" class="pill" data-filter="web" aria-pressed="false">Web Apps</button>
-        <button type="button" class="pill" data-filter="ai" aria-pressed="false">AI Tools</button>
-    </div>
 
     <div style="display: flex; flex-direction: column; gap: 24px">
 
-      <article data-category="dt" style="background: var(--white); border-radius: 22px; overflow: hidden; box-shadow: 0 8px 28px rgba(40,30,110,0.08); display: flex; flex-wrap: wrap">
+      <article style="background: var(--white); border-radius: 22px; overflow: hidden; box-shadow: 0 8px 28px rgba(40,30,110,0.08); display: flex; flex-wrap: wrap">
         <div style="flex: 1 1 340px; min-height: 240px; background: #17153A; display: flex; align-items: center; justify-content: center">
-          <svg width="260" height="160" viewBox="0 0 220 140" fill="none" aria-hidden="true"><rect x="10" y="10" width="200" height="120" rx="6" stroke="#3B3870" stroke-width="1.5"></rect><path d="M40 100 L40 40 L90 40 L90 60 L130 60 L130 40 L180 40 L180 100 Z" stroke="#FF5C39" stroke-width="2" stroke-dasharray="5 4"></path><circle cx="65" cy="70" r="10" stroke="#FF5C39" stroke-width="2"></circle><circle cx="155" cy="70" r="10" stroke="#FF5C39" stroke-width="2"></circle><circle cx="180" cy="40" r="4" fill="#FFD166"></circle></svg>
-        </div>
-        <div style="flex: 1.6 1 420px; min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-          <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 1px; color: var(--deep)">DESIGN &amp; TECHNOLOGY</p>
-          <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 700">Kerf</h2>
-          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: var(--body)">Laser design and cutting software for schools. Pupils draw their designs in the browser, and the teacher sends approved jobs to the laser cutter.</p>
-          <ul style="list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px">
-            <li style="background: var(--tile); color: var(--dark); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Editor</li>
-            <li style="background: var(--tile); color: var(--dark); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Cutter</li>
-            <li style="background: var(--tile); color: var(--dark); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Server</li>
-          </ul>
-        </div>
-      </article>
-
-      <article data-category="dt" style="background: var(--white); border-radius: 22px; overflow: hidden; box-shadow: 0 8px 28px rgba(40,30,110,0.08); display: flex; flex-wrap: wrap">
-        <div style="flex: 1 1 340px; min-width: 0; min-height: 240px; background: #F3F1EA; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
-          <img src="/images/materials-wiki-thumb.webp" alt="Screenshot of the Materials Wiki page for aluminium" width="800" height="450" loading="lazy" style="width: 100%; max-width: 420px; height: auto; display: block; border-radius: 12px; box-shadow: 0 6px 18px rgba(40,30,110,0.12)">
-        </div>
-        <div style="flex: 1.6 1 420px; min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-          <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 1px; color: var(--deep)">DESIGN &amp; TECHNOLOGY</p>
-          <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 700"><a href="/projects/materials-wiki" style="color: inherit; text-decoration: none">Materials Wiki</a></h2>
-          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: var(--body)">A GCSE D&amp;T study site about materials. Pupils look up each material's properties, pros, cons and uses, with every fact linked to the textbook.</p>
-          <ul style="list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px">
-            <li style="background: var(--tile); color: var(--dark); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Materials</li>
-            <li style="background: var(--tile); color: var(--dark); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Properties</li>
-            <li style="background: var(--tile); color: var(--dark); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Revision</li>
-          </ul>
-          <p style="margin: 8px 0 0; font-size: 15px; font-weight: 600"><a href="/projects/materials-wiki">Read more about the Materials Wiki</a> &middot; <a href="https://materials-wiki.mr-salih.org/">Open the wiki</a></p>
-        </div>
-      </article>
-
-      <article data-category="web" style="background: var(--white); border-radius: 22px; overflow: hidden; box-shadow: 0 8px 28px rgba(40,30,110,0.08); display: flex; flex-wrap: wrap">
-        <div style="flex: 1 1 340px; min-height: 240px; background: #EEEBFB; display: flex; align-items: center; justify-content: center">
-          <div style="width: 250px; background: var(--white); border-radius: 12px; padding: 14px; box-shadow: 0 6px 18px rgba(40,30,110,0.10); display: flex; flex-direction: column; gap: 8px" aria-hidden="true">
-            <div style="display: flex; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FF6B6B"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #FFD166"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #22A55A"></span></div>
-            <div style="height: 10px; width: 60%; background: var(--deep); border-radius: 4px"></div>
-            <div style="height: 8px; width: 90%; background: var(--border); border-radius: 4px"></div>
-            <div style="height: 8px; width: 75%; background: var(--border); border-radius: 4px"></div>
-            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 4px"><div style="height: 34px; background: var(--tile); border-radius: 6px"></div><div style="height: 34px; background: #E0F5EA; border-radius: 6px"></div><div style="height: 34px; background: #FFF3D6; border-radius: 6px"></div></div>
-          </div>
+          <svg width="230" height="150" viewBox="0 0 230 150" fill="none" aria-hidden="true"><rect x="10" y="10" width="210" height="130" rx="8" stroke="#3B3870" stroke-width="1.5"></rect><path d="M40 26v92h150" stroke="#8F8AD6" stroke-width="2.5" stroke-linecap="round"></path><path d="M44 112C84 108 104 40 180 34" stroke="#FFD166" stroke-width="3.5" stroke-linecap="round"></path><circle cx="180" cy="34" r="6" fill="#FF5C39"></circle><path d="M62 40h18M71 31v18M150 84h18M150 94h18" stroke="var(--white)" stroke-width="3.5" stroke-linecap="round"></path></svg>
         </div>
         <div style="flex: 1.6 1 420px; min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 12px">
           <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 1px; color: #2F5BC4">WEB APP</p>
-          <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 700">DINO</h2>
-          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: var(--body)">A lesson planning and assessment platform. Teachers plan units and lessons, set activities, and track how each pupil is progressing.</p>
+          <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 700">Maths Ranger</h2>
+          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: var(--body)">Sets maths tests for pupils and collects their results, so teachers can see how each pupil is doing.</p>
           <ul style="list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px">
-            <li style="background: #EAF0FD; color: #1F4AA8; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Curriculum</li>
-            <li style="background: #EAF0FD; color: #1F4AA8; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Assessment</li>
-            <li style="background: #EAF0FD; color: #1F4AA8; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Interventions</li>
+            <li style="background: #EAF0FD; color: #1F4AA8; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Maths</li>
+            <li style="background: #EAF0FD; color: #1F4AA8; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Tests</li>
+            <li style="background: #EAF0FD; color: #1F4AA8; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Results</li>
           </ul>
+          <p style="margin: 8px 0 0; font-size: 15px; font-weight: 600">
+            <!--# if expr="$site_country = uk" -->
+            <a href="https://maths-ranger.mr-salih.uk/">Open Maths Ranger</a>
+            <!--# else -->
+            <a href="https://maths-ranger.mr-salih.org/">Open Maths Ranger</a>
+            <!--# endif -->
+          </p>
         </div>
       </article>
 
-      <article data-category="web" style="background: var(--white); border-radius: 22px; overflow: hidden; box-shadow: 0 8px 28px rgba(40,30,110,0.08); display: flex; flex-wrap: wrap">
-        <div style="flex: 1 1 340px; min-height: 240px; background: var(--band); display: flex; align-items: center; justify-content: center">
-          <svg width="220" height="150" viewBox="0 0 220 150" fill="none" aria-hidden="true"><ellipse cx="90" cy="30" rx="56" ry="14" fill="var(--white)"></ellipse><path d="M34 30v76c0 8 25 14 56 14s56-6 56-14V30" fill="var(--white)"></path><path d="M34 56c0 8 25 14 56 14s56-6 56-14M34 82c0 8 25 14 56 14s56-6 56-14" stroke="#C9BDF3" stroke-width="4"></path><ellipse cx="90" cy="30" rx="56" ry="14" stroke="var(--deep)" stroke-width="3"></ellipse><rect x="144" y="84" width="46" height="38" rx="6" fill="var(--primary)"></rect><path d="M154 84v-10a13 13 0 0 1 26 0v10" stroke="var(--primary)" stroke-width="5" fill="none"></path><circle cx="167" cy="100" r="5" fill="var(--white)"></circle><path d="M167 104v8" stroke="var(--white)" stroke-width="4" stroke-linecap="round"></path></svg>
+      <article style="background: var(--white); border-radius: 22px; overflow: hidden; box-shadow: 0 8px 28px rgba(40,30,110,0.08); display: flex; flex-wrap: wrap">
+        <div style="flex: 1 1 340px; min-height: 240px; background: #1E3A5F; display: flex; align-items: center; justify-content: center">
+          <svg width="230" height="150" viewBox="0 0 230 150" fill="none" aria-hidden="true"><path d="M115 46C94 32 62 30 34 36v82c28-6 60-4 81 10 21-14 53-16 81-10V36c-28-6-60-4-81 10z" fill="var(--white)"></path><path d="M115 46v82" stroke="#C9D3E6" stroke-width="3"></path><path d="M50 56c16-2 34-1 48 5M50 74c16-2 34-1 48 5M50 92c16-2 34-1 48 5M132 61c14-6 32-7 48-5M132 79c14-6 32-7 48-5" stroke="#C9D3E6" stroke-width="5" stroke-linecap="round"></path><path d="M158 26v34l9-7 9 7V26z" fill="#FF5C39"></path></svg>
         </div>
         <div style="flex: 1.6 1 420px; min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 12px">
           <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 1px; color: #2F5BC4">WEB APP</p>
-          <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 700">UMS</h2>
-          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: var(--body)">A unified data management system for schools. Its set of tools follows each country's rules on storing pupil data, so pupil records stay secure.</p>
+          <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 700">Reading Ranger</h2>
+          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: var(--body)">Checks how well pupils understand the books they read, and tracks their progress as the reading gets harder.</p>
           <ul style="list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px">
-            <li style="background: #EAF0FD; color: #1F4AA8; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Data</li>
-            <li style="background: #EAF0FD; color: #1F4AA8; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Security</li>
-            <li style="background: #EAF0FD; color: #1F4AA8; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Data regulations</li>
+            <li style="background: #EAF0FD; color: #1F4AA8; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Reading</li>
+            <li style="background: #EAF0FD; color: #1F4AA8; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Quizzes</li>
+            <li style="background: #EAF0FD; color: #1F4AA8; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Progress</li>
           </ul>
-        </div>
-      </article>
-
-      <article data-category="web" style="background: var(--white); border-radius: 22px; overflow: hidden; box-shadow: 0 8px 28px rgba(40,30,110,0.08); display: flex; flex-wrap: wrap">
-        <div style="flex: 1 1 340px; min-width: 0; min-height: 240px; background: #EEEBFB; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
-          <img src="/images/db-sim-thumb.webp" alt="Screenshot of Database Practice showing the Relationships window for a school library database" width="800" height="450" loading="lazy" style="width: 100%; max-width: 420px; height: auto; display: block; border-radius: 12px; box-shadow: 0 6px 18px rgba(40,30,110,0.12)">
-        </div>
-        <div style="flex: 1.6 1 420px; min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-          <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 1px; color: #2F5BC4">WEB APP</p>
-          <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 700"><a href="/projects/db-sim" style="color: inherit; text-decoration: none">Database Practice</a></h2>
-          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: var(--body)">A database simulator for iGCSE ICT. Pupils design tables, link them, and build queries, forms and reports in the browser, with guided tasks that check their work.</p>
-          <ul style="list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px">
-            <li style="background: #EAF0FD; color: #1F4AA8; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Tables</li>
-            <li style="background: #EAF0FD; color: #1F4AA8; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Queries</li>
-            <li style="background: #EAF0FD; color: #1F4AA8; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500">Forms &amp; reports</li>
-          </ul>
-          <p style="margin: 8px 0 0; font-size: 15px; font-weight: 600"><a href="/projects/db-sim">Read more about Database Practice</a> &middot; <a href="https://db-sim.mr-salih.org/">Open the simulator</a></p>
+          <p style="margin: 8px 0 0; font-size: 15px; font-weight: 600">
+            <!--# if expr="$site_country = uk" -->
+            <a href="https://reading-ranger.mr-salih.uk/">Open Reading Ranger</a>
+            <!--# else -->
+            <a href="https://reading-ranger.mr-salih.org/">Open Reading Ranger</a>
+            <!--# endif -->
+          </p>
         </div>
       </article>
 
